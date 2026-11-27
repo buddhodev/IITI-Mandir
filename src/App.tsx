@@ -1087,6 +1087,19 @@ export default function App() {
             </button>
           </div>
         </div>
+
+        <div className="max-w-[1240px] mx-auto px-6 mt-8 pt-5 border-t border-stone-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-stone-400">
+          <p className="text-stone-300">
+            {lang === 'en'
+              ? 'Designed and developed by Buddhodev Ghosh (CRDT, IIT Indore)'
+              : lang === 'hi'
+              ? 'अभिकल्पना एवं विकास: बुद्धदेव घोष (CRDT, IIT Indore)'
+              : 'अभिकल्पनं विकासश्च: बुद्धदेवघोषः (CRDT, IIT Indore)'}
+          </p>
+          <p className="text-stone-500">
+            IIT Indore Mandir Complex · Simrol, Indore
+          </p>
+        </div>
       </footer>
 
       {/* Lightbox Modal for Full-Resolution Viewing of Cropped Real Photographs */}
