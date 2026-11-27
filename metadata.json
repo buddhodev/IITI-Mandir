@@ -1,0 +1,6 @@
+{
+  "name": "IIT Indore Mandir Complex Portal",
+  "description": "Sacred portal for IIT Indore Mandir Complex featuring Rakshaka Bal Hanuman Puratan & Nutan Mandir, Adhipati Mahadeva Temple, Vilva Brksa Mata Avahan, Vyakaran Mandapam, Weekly Friday Sundarkand Path, Gau Mata Seva, Virtual Darshan, and Seva Donation Portal in English, Hindi, and Sanskrit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
