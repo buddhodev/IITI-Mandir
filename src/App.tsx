@@ -26,6 +26,7 @@ import {
 import { ResilientImage } from './components/ResilientImage';
 import { VirtualDarshanSection } from './components/VirtualDarshanSection';
 import { DonationPortalSection } from './components/DonationPortalSection';
+import { PujaScheduleStrip } from './components/PujaScheduleStrip';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('en');
@@ -619,6 +620,12 @@ export default function App() {
                 </div>
               </div>
             </div>
+
+            {/* Upcoming Daily Rituals — Scrollable Puja Schedule Cards */}
+            <PujaScheduleStrip
+              lang={lang}
+              onSponsorSeva={handleSelectSevaAndScroll}
+            />
 
             {/* Interactive Filter Bar for Vyakaran Mandapam Pujas & Gatherings */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-stone-200 mb-8">

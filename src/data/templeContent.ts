@@ -52,6 +52,291 @@ export interface InstaPostItem {
   caption: Record<Language, string>;
 }
 
+export interface DailyRitual {
+  id: string;
+  time24: string; // HH:MM in IST for live next-ritual comparison
+  timeLabel: string;
+  session: 'morning' | 'midday' | 'evening';
+  sevaTierId: string;
+  title: Record<Language, string>;
+  location: Record<Language, string>;
+  description: Record<Language, string>;
+  offering: Record<Language, string>;
+}
+
+export const DAILY_PUJA_SCHEDULE: DailyRitual[] = [
+  {
+    id: 'mangala_aarti',
+    time24: '06:00',
+    timeLabel: '06:00 IST',
+    session: 'morning',
+    sevaTierId: 'abhisheka_nitya',
+    title: {
+      en: 'Pratah Mangala Aarti & Adhipati Mahadeva Jalabhisheka',
+      hi: 'प्रातः मंगला आरती एवं अधिपति महादेव जलाभिषेक',
+      sa: 'प्रातः मङ्गलारार्तिक्यं अधिपतिमहादेव-जलाभिषेकश्च',
+    },
+    location: {
+      en: 'Adhipati Mahadeva Sanctum',
+      hi: 'अधिपति महादेव गर्भगृह',
+      sa: 'अधिपतिमहादेव-गर्भगृहम्',
+    },
+    description: {
+      en: 'Opening of sanctum doors, conch invocation, fresh bilva patra offering, and serene morning jalabhisheka.',
+      hi: 'गर्भगृह पट उद्घाटित, शंख ध्वनि, ताजे बिल्वपत्र अर्पण एवं शांत प्रातःकालीन जलाभिषेक।',
+      sa: 'गर्भगृहद्वारोद्घाटनम्, शङ्खध्वनिः, त्रिदलबिल्वपत्रसमर्पणं प्रातःकालीनजलाभिषेकश्च।',
+    },
+    offering: {
+      en: 'Jal, Bilva Patra & White Flowers',
+      hi: 'शुद्ध जल, बिल्वपत्र एवं श्वेत पुष्प',
+      sa: 'शुद्धजलम्, बिल्वपत्रं श्वेतपुष्पाणि च',
+    },
+  },
+  {
+    id: 'hanuman_shringar',
+    time24: '06:30',
+    timeLabel: '06:30 IST',
+    session: 'morning',
+    sevaTierId: 'sundarkand_prasad',
+    title: {
+      en: 'Rakshaka Bal Hanuman Shringar & Sindoor Archana',
+      hi: 'रक्षक बाल हनुमान श्रृंगार एवं सिन्दूर अर्चना',
+      sa: 'रक्षकबालहनुमत्-शृङ्गारः सिन्दूरार्चना च',
+    },
+    location: {
+      en: 'Puratan & Nutan Garbhagriha',
+      hi: 'पुरातन एवं नूतन गर्भगृह',
+      sa: 'पुरातन-नूतन-गर्भगृहम्',
+    },
+    description: {
+      en: 'Daily vermilion chola adornment, Ram-naam paan leaf garland, incense offering, and morning Hanuman Chalisa.',
+      hi: 'नित्य सिन्दूर चोला श्रृंगार, राम-नाम पान पत्र माला, धूप-दीप एवं प्रातःकालीन हनुमान चालीसा।',
+      sa: 'नित्यसिन्दूरचोलाशृङ्गारः, ताम्बूलपत्रमाला, धूपदीपः प्रातःहनुमच्चालीसापाठश्च।',
+    },
+    offering: {
+      en: 'Sindoor, Tulsi & Marigold Garland',
+      hi: 'सिन्दूर, तुलसी दल एवं गेंदा माला',
+      sa: 'सिन्दूरम्, तुलसीदलं पुष्पमाला च',
+    },
+  },
+  {
+    id: 'vilva_gau_seva',
+    time24: '07:15',
+    timeLabel: '07:15 IST',
+    session: 'morning',
+    sevaTierId: 'gograsa',
+    title: {
+      en: 'Vilva Brksa Mata Vandana & Morning Gograsa Seva',
+      hi: 'बिल्व वृक्ष माता वन्दना एवं प्रातः गोग्रास सेवा',
+      sa: 'बिल्ववृक्ष-मातृवन्दना प्रातःगोग्राससेवा च',
+    },
+    location: {
+      en: 'Vilva Brksa Vedi & Courtyard Goshala',
+      hi: 'बिल्व वृक्ष वेदी एवं प्रांगण गौशाला',
+      sa: 'बिल्ववृक्षवेदी प्राङ्गणगोशाला च',
+    },
+    description: {
+      en: 'Sacred water and hibiscus offering at the Vilva Brksa followed by fresh green grass and jaggery for Gau Mata.',
+      hi: 'पवित्र बिल्व वृक्ष पर जल एवं जपा पुष्प अर्पण तथा गौ माता को ताजी हरी घास एवं गुड़ का गोग्रास।',
+      sa: 'बिल्ववृक्षे जल-जपापुष्पसमर्पणं ततः गोमात्रे हरिततृण-गुडगोग्राससेवा च।',
+    },
+    offering: {
+      en: 'Green Fodder, Jaggery & Hibiscus',
+      hi: 'हरी घास, गुड़ एवं लाल गुड़हल पुष्प',
+      sa: 'हरिततृणम्, गुडः रक्तजपापुष्पं च',
+    },
+  },
+  {
+    id: 'mandapam_swadhyaya',
+    time24: '08:30',
+    timeLabel: '08:30 IST',
+    session: 'morning',
+    sevaTierId: 'mandapam_utsav',
+    title: {
+      en: 'Vedic Stotra Path & Sankalpa Archana',
+      hi: 'वैदिक स्तोत्र पाठ एवं संकल्प अर्चना',
+      sa: 'वैदिकस्तोत्रपाठः सङ्कल्पार्चना च',
+    },
+    location: {
+      en: 'Vyakaran Mandapam (व्याकरण मण्डपम)',
+      hi: 'व्याकरण मण्डपम्',
+      sa: 'व्याकरणमण्डपम्',
+    },
+    description: {
+      en: 'Quiet morning recitation of Rudrashtakam, Ganapati Atharvashirsha, and devotee family sankalpa prayers.',
+      hi: 'प्रातःकालीन रुद्राष्टकम्, गणपति अथर्वशीर्ष पाठ एवं श्रद्धालु परिवारों के कल्याणार्थ संकल्प अर्चना।',
+      sa: 'प्रातःकालीनं रुद्राष्टकं गणपत्यथर्वशीर्षपारायणं भक्तकुटुम्बकल्याणसङ्कल्पश्च।',
+    },
+    offering: {
+      en: 'Akshata, Chandan & Seasonal Fruit',
+      hi: 'अक्षत, चन्दन एवं ऋतुफल',
+      sa: 'अक्षतम्, चन्दनं ऋतुफलं च',
+    },
+  },
+  {
+    id: 'rajbhog_aarti',
+    time24: '11:45',
+    timeLabel: '11:45 IST',
+    session: 'midday',
+    sevaTierId: 'abhisheka_nitya',
+    title: {
+      en: 'Madhyahna Bhog Arpan & Rajbhog Aarti',
+      hi: 'मध्याह्न भोग अर्पण एवं राजभोग आरती',
+      sa: 'मध्याह्नभोगसमर्पणं राजभोगारार्तिक्यं च',
+    },
+    location: {
+      en: 'All Sanctums · Mandir Complex',
+      hi: 'समस्त गर्भगृह · मन्दिर परिसर',
+      sa: 'सर्वाणि गर्भगृहाणि · मन्दिरपरिसरः',
+    },
+    description: {
+      en: 'Midday sattvik naivedya offered across all sanctums prior to the afternoon rest period (12:00–16:30 IST).',
+      hi: 'मध्याह्न विश्राम (12:00–04:30) से पूर्व समस्त गर्भगृहों में सात्त्विक नैवेद्य भोग एवं राजभोग आरती।',
+      sa: 'मध्याह्नविश्रामात् पूर्वं सर्वेषु गर्भगृहेषु सात्त्विकनैवेद्यसमर्पणं राजभोगारार्तिक्यं च।',
+    },
+    offering: {
+      en: 'Sattvik Naivedya & Tulsi Dal',
+      hi: 'सात्त्विक नैवेद्य एवं तुलसी दल',
+      sa: 'सात्त्विकनैवेद्यं तुलसीदलं च',
+    },
+  },
+  {
+    id: 'sayam_gau_deep',
+    time24: '17:15',
+    timeLabel: '17:15 IST',
+    session: 'evening',
+    sevaTierId: 'gograsa',
+    title: {
+      en: 'Sayam Go-Arati & Courtyard Deep-Prajwalan',
+      hi: 'सायं गौ-आरती एवं प्रांगण दीप-प्रज्वलन',
+      sa: 'सायं गोआरार्तिक्यं प्राङ्गणदीपप्रज्वलनं च',
+    },
+    location: {
+      en: 'Mandir Courtyard & Goshala',
+      hi: 'मन्दिर प्रांगण एवं गौशाला',
+      sa: 'मन्दिरप्राङ्गणं गोशाला च',
+    },
+    description: {
+      en: 'Evening reopening of the complex with fresh fodder, gud-roti seva for Gau Mata, and lighting of brass courtyard lamps.',
+      hi: 'सायंकालीन पट खुलने पर गौ माता को गुड़-रोटी सेवा तथा प्रांगण के कांस्य दीपों का प्रज्वलन।',
+      sa: 'सायंकाले गोमात्रे गुडरोटिकासेवा प्राङ्गणे कांस्यदीपप्रज्वलनं च।',
+    },
+    offering: {
+      en: 'Gud-Roti & Cow-Ghee Diyas',
+      hi: 'गुड़-रोटी एवं गौ-घृत दीप',
+      sa: 'गुडरोटिका गोघृतदीपाश्च',
+    },
+  },
+  {
+    id: 'vilva_sandhya',
+    time24: '18:30',
+    timeLabel: '18:30 IST',
+    session: 'evening',
+    sevaTierId: 'mandapam_utsav',
+    title: {
+      en: 'Vilva Brksa Sandhya Deepdan & Mata Stuti',
+      hi: 'बिल्व वृक्ष संध्या दीपदान एवं माता स्तुति',
+      sa: 'बिल्ववृक्ष-सन्ध्यादीपदानं मातृस्तुतिश्च',
+    },
+    location: {
+      en: 'Sacred Vilva Brksa Vedi',
+      hi: 'पवित्र बिल्व वृक्ष वेदी',
+      sa: 'पवित्र-बिल्ववृक्षवेदी',
+    },
+    description: {
+      en: 'Twilight clay-lamp offerings around the Vilva Brksa plinth accompanied by Devi Stuti and parikrama.',
+      hi: 'गोधूलि वेला में बिल्व वृक्ष चबूतरे पर मृत्तिका दीपदान, देवी स्तुति एवं श्रद्धापूर्ण परिक्रमा।',
+      sa: 'गोधूलिवेलायां बिल्ववृक्षवेद्यां मृत्तिकादीपदानं देवीस्तुतिः प्रदक्षिणा च।',
+    },
+    offering: {
+      en: 'Clay Deepam, Kumkum & Pushpa',
+      hi: 'मृत्तिका दीप, कुमकुम एवं पुष्प',
+      sa: 'मृत्तिकादीपः, कुङ्कुमं पुष्पाणि च',
+    },
+  },
+  {
+    id: 'sandhya_maha_aarti',
+    time24: '19:00',
+    timeLabel: '19:00 IST',
+    session: 'evening',
+    sevaTierId: 'abhisheka_nitya',
+    title: {
+      en: 'Sandhya Maha Aarti & Hanuman Chalisa Chorus',
+      hi: 'संध्या महाआरती एवं सामूहिक हनुमान चालीसा',
+      sa: 'सन्ध्या-महारार्तिक्यं सामूहिक-हनुमच्चालीसा च',
+    },
+    location: {
+      en: 'Rakshaka Bal Hanuman & Mahadeva Sanctums',
+      hi: 'रक्षक बाल हनुमान एवं महादेव गर्भगृह',
+      sa: 'रक्षकबालहनुमत्-महादेवगर्भगृहे',
+    },
+    description: {
+      en: 'Main evening congregation with resonant ghanta, shankha, dhoop aarti, and collective recitation of Hanuman Chalisa.',
+      hi: 'घण्टा-शंख ध्वनि, धूप आरती तथा विद्यार्थियों व परिवारों द्वारा सामूहिक हनुमान चालीसा पाठ।',
+      sa: 'घण्टाशङ्खध्वनिना धूपारार्तिक्येन सह छात्राणां परिवारजनानां च सामूहिक-हनुमच्चालीसागानम्।',
+    },
+    offering: {
+      en: 'Camphor, Dhoop & Boondi Prasad',
+      hi: 'कपूर, धूप एवं बून्दी प्रसाद',
+      sa: 'कर्पूरः, धूपः मोदकप्रसादश्च',
+    },
+  },
+  {
+    id: 'mandapam_satsang',
+    time24: '19:30',
+    timeLabel: '19:30 IST',
+    session: 'evening',
+    sevaTierId: 'sundarkand_prasad',
+    title: {
+      en: 'Evening Satsang & Friday Sundarkand Path',
+      hi: 'सायंकालीन सत्संग एवं शुक्रवार सुन्दरकाण्ड पाठ',
+      sa: 'सायंकालीनसत्सङ्गः भृगुवासर-सुन्दरकाण्डपाठश्च',
+    },
+    location: {
+      en: 'Vyakaran Mandapam (व्याकरण मण्डपम)',
+      hi: 'व्याकरण मण्डपम्',
+      sa: 'व्याकरणमण्डपम्',
+    },
+    description: {
+      en: 'Daily quiet Ramcharitmanas reading and devotional bhajans; expands into full musical Sundarkand Path every Friday.',
+      hi: 'नित्य रामचरितमानस स्वाध्याय एवं भजन; प्रत्येक शुक्रवार को भव्य संगीतमय सुन्दरकाण्ड पाठ एवं महाप्रसाद।',
+      sa: 'नित्यं रामचरितमानसस्वाध्यायः भजनं च; प्रत्येकभृगुवासरे भव्यः सङ्गीतमयः सुन्दरकाण्डपाठः महाप्रसादश्च।',
+    },
+    offering: {
+      en: 'Pothi Seva & Maha-Prasad',
+      hi: 'पोथी सेवा एवं महाप्रसाद',
+      sa: 'ग्रन्थसेवा महाप्रसादश्च',
+    },
+  },
+  {
+    id: 'shayan_aarti',
+    time24: '20:45',
+    timeLabel: '20:45 IST',
+    session: 'evening',
+    sevaTierId: 'abhisheka_nitya',
+    title: {
+      en: 'Shayan Aarti & Sarve Bhavantu Shanti Path',
+      hi: 'शयन आरती एवं सर्वे भवन्तु शान्ति पाठ',
+      sa: 'शयनारार्तिक्यं सर्वे भवन्तु शान्तिपाठश्च',
+    },
+    location: {
+      en: 'Main Sanctum & Courtyard',
+      hi: 'मुख्य गर्भगृह एवं प्रांगण',
+      sa: 'मुख्यगर्भगृहं प्राङ्गणं च',
+    },
+    description: {
+      en: 'Gentle concluding lamp offering and universal peace benediction before sanctum doors close at 21:00 IST.',
+      hi: 'रात्रि 09:00 बजे पट विश्राम से पूर्व शांत समापन दीप आरती एवं विश्व कल्याण शान्ति पाठ।',
+      sa: 'रात्रौ २१:०० वादने गर्भगृहविश्रामात् पूर्वं शान्तदीपारार्तिक्यं विश्वकल्याणशान्तिपाठश्च।',
+    },
+    offering: {
+      en: 'Karpoor Aarti & Pure Water',
+      hi: 'कर्पूर आरती एवं शुद्ध जल',
+      sa: 'कर्पूरारार्तिक्यं शुद्धजलं च',
+    },
+  },
+];
+
 export const INSTAGRAM_URL =
   'https://www.instagram.com/shreebalhanumanmandiriitindore?gwpx=dDljYno5MW42MGV6';
 
