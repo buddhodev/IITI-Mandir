@@ -3,10 +3,10 @@ import {
   ArrowRight,
   Clock,
   Compass,
-  ExternalLink,
   Flame,
   Heart,
   MapPin,
+  Menu,
   Check,
   X,
   ZoomIn,
@@ -14,8 +14,6 @@ import {
 import {
   IMAGES,
   INSTAGRAM_GALLERY,
-  INSTAGRAM_HANDLE,
-  INSTAGRAM_URL,
   InstaPostItem,
   Language,
   MANDAPAM_EVENTS,
@@ -27,9 +25,23 @@ import { ResilientImage } from './components/ResilientImage';
 import { VirtualDarshanSection } from './components/VirtualDarshanSection';
 import { DonationPortalSection } from './components/DonationPortalSection';
 import { PujaScheduleStrip } from './components/PujaScheduleStrip';
+import { InstagramLogoLink } from './components/InstagramLogoLink';
+import { HeroSlideShowcase } from './components/HeroSlideShowcase';
+import {
+  BilvaTrishulIcon,
+  BrassDeepamIcon,
+  KalashaIcon,
+  MangalacharanCrest,
+  MangalTorana,
+  PadmaMandalaIcon,
+  PothiCornerOrnament,
+  SacredLotusDivider,
+  TempleShikharaHorizon,
+} from './components/SanskritiMotifs';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('en');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [activeDarshanShrine, setActiveDarshanShrine] =
     useState<ShrineItem['id']>('bal_hanuman');
   const [mandapamFilter, setMandapamFilter] = useState<
@@ -66,14 +78,15 @@ export default function App() {
   });
 
   return (
-    <div className="min-h-screen bg-[#FBF9F5] text-[#1C1917] flex flex-col">
-      {/* Top Bar Contract: Strictly 3 zones separated by gap-8 */}
-      <header className="sticky top-0 z-40 bg-[#FBF9F5]/95 backdrop-blur-md border-b border-stone-200">
-        <div className="max-w-[1240px] mx-auto flex items-center justify-between gap-8 px-6 py-4">
+    <div className="min-h-screen bg-[#FBF8F1] text-[#1C1917] flex flex-col overflow-x-clip">
+      {/* Top Bar Contract: Strictly 3 zones separated by gap-8 on desktop, compact touch header on mobile */}
+      <header className="sticky top-0 z-40 bg-[#FBF8F1]/95 backdrop-blur-md border-b border-[#D6C2A3]">
+        <div className="max-w-[1240px] mx-auto flex items-center justify-between gap-3 sm:gap-8 px-4 sm:px-6 py-3 sm:py-4">
           {/* Zone 1: Single text element wordmark */}
           <a
             href="#top"
-            className="font-serif-display text-xl sm:text-2xl font-bold tracking-tight text-[#1C1917] whitespace-nowrap shrink-0"
+            onClick={() => setMobileMenuOpen(false)}
+            className="font-serif-display text-lg sm:text-2xl font-bold tracking-tight text-[#1C1917] whitespace-nowrap truncate min-w-0"
           >
             {copy.topBar.brand}
           </a>
@@ -112,16 +125,102 @@ export default function App() {
             </a>
           </nav>
 
-          {/* Zone 3: 1 primary action */}
-          <div className="flex items-center shrink-0">
+          {/* Zone 3: Primary action + mobile navigation drawer trigger */}
+          <div className="flex items-center gap-2 shrink-0">
             <a
               href="#seva-donation"
-              className="px-4 py-2 text-xs sm:text-sm font-medium text-[#FBF9F5] bg-[#9A3412] hover:bg-[#7C2D12] rounded-lg transition-colors whitespace-nowrap shrink-0"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-3.5 sm:px-4 py-2 min-h-[40px] inline-flex items-center justify-center text-xs sm:text-sm font-medium text-[#FBF9F5] bg-[#9A3412] hover:bg-[#7C2D12] rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               {copy.topBar.ctaSeva}
             </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg border border-stone-300 bg-[#F7F4EE] text-[#1C1917] hover:bg-[#EBE6DF] transition-colors cursor-pointer"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
+            </button>
           </div>
         </div>
+
+        {/* Mobile Touch Navigation Drawer */}
+        {mobileMenuOpen && (
+          <nav
+            aria-label="Mobile Navigation"
+            className="lg:hidden bg-[#FBF9F5] border-t border-stone-200 px-4 py-3 shadow-md"
+          >
+            <div className="flex flex-col divide-y divide-stone-200/80">
+              {[
+                { href: '#sacred-shrines', label: copy.topBar.navShrines },
+                { href: '#virtual-darshan', label: copy.topBar.navDarshan },
+                { href: '#vyakaran-mandapam', label: copy.topBar.navMandapam },
+                {
+                  href: '#puja-schedule',
+                  label:
+                    lang === 'en'
+                      ? 'Puja Schedule'
+                      : lang === 'hi'
+                      ? 'पूजा समय-सारणी'
+                      : 'पूजा-समयसारणी',
+                },
+                { href: '#gau-seva', label: copy.topBar.navGauSeva },
+                { href: '#visit-grounds', label: copy.topBar.navVisit },
+              ].map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="min-h-[46px] flex items-center justify-between text-sm font-medium text-[#1C1917] hover:text-[#9A3412] transition-colors"
+                >
+                  <span>{link.label}</span>
+                  <ArrowRight className="w-4 h-4 text-stone-400 shrink-0" />
+                </a>
+              ))}
+            </div>
+
+            <div className="mt-3 pt-3 border-t border-stone-200 flex items-center justify-between gap-3">
+              <div
+                role="group"
+                aria-label="Select Language"
+                className="inline-flex items-center gap-1 p-1 bg-[#EBE6DF] rounded-lg"
+              >
+                {(
+                  [
+                    { code: 'en', label: 'English' },
+                    { code: 'hi', label: 'हिन्दी' },
+                    { code: 'sa', label: 'संस्कृतम्' },
+                  ] as { code: Language; label: string }[]
+                ).map((item) => (
+                  <button
+                    key={item.code}
+                    type="button"
+                    onClick={() => setLang(item.code)}
+                    className={`px-3 py-2 min-h-[38px] text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      lang === item.code
+                        ? 'bg-[#9A3412] text-white'
+                        : 'text-[#44403C] hover:text-[#1C1917]'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+
+              <InstagramLogoLink
+                size="md"
+                className="bg-[#F7F4EE] border border-stone-300"
+              />
+            </div>
+          </nav>
+        )}
       </header>
 
       {/* Operational Utility & Trilingual Switcher Ribbon */}
@@ -129,9 +228,9 @@ export default function App() {
         id="top"
         className="bg-[#EBE6DF] border-b border-stone-300/80 text-xs text-[#44403C]"
       >
-        <div className="max-w-[1240px] mx-auto px-6 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Unboxed Operational Metadata */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-2.5 sm:gap-x-3 gap-y-1 leading-relaxed">
             <span>
               <strong className="text-[#1C1917] font-semibold">
                 {copy.utilityBar.hoursLabel}:
@@ -140,97 +239,109 @@ export default function App() {
                 {copy.utilityBar.hoursValue}
               </span>
             </span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true" className="hidden sm:inline">
+              ·
+            </span>
             <span>
               <strong className="text-[#9A3412] font-semibold">
                 {copy.utilityBar.fridayLabel}:
               </strong>{' '}
               {copy.utilityBar.fridayValue}
             </span>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true" className="hidden sm:inline">
+              ·
+            </span>
             <span>
               <strong className="text-[#1C1917] font-semibold">
                 {copy.utilityBar.locationLabel}:
               </strong>{' '}
               {copy.utilityBar.locationValue}
             </span>
-            <span aria-hidden="true">·</span>
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#9A3412] font-semibold hover:underline inline-flex items-center gap-1"
-            >
-              <span>Instagram: {INSTAGRAM_HANDLE}</span>
-              <ExternalLink className="w-3 h-3 shrink-0" />
-            </a>
           </div>
 
-          {/* Interactive Language Switcher (English · हिन्दी · संस्कृतम्) */}
-          <div className="flex items-center gap-2 shrink-0 self-start md:self-auto">
-            <span className="text-[11px] uppercase tracking-wider text-stone-500 hidden sm:inline">
-              {copy.hero.langPrompt}:
-            </span>
-            <div
-              role="group"
-              aria-label="Select Language"
-              className="inline-flex items-center gap-1 p-1 bg-[#FBF9F5] border border-stone-300 rounded-lg"
-            >
-              {(
-                [
-                  { code: 'en', label: 'English' },
-                  { code: 'hi', label: 'हिन्दी' },
-                  { code: 'sa', label: 'संस्कृतम्' },
-                ] as { code: Language; label: string }[]
-              ).map((item) => (
-                <button
-                  key={item.code}
-                  type="button"
-                  onClick={() => setLang(item.code)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    lang === item.code
-                      ? 'bg-[#9A3412] text-white'
-                      : 'text-[#44403C] hover:text-[#1C1917]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+          {/* Interactive Language Switcher + Clickable Instagram Logo */}
+          <div className="flex items-center justify-between sm:justify-start gap-2.5 shrink-0 w-full md:w-auto">
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] uppercase tracking-wider text-stone-500 hidden sm:inline">
+                {copy.hero.langPrompt}:
+              </span>
+              <div
+                role="group"
+                aria-label="Select Language"
+                className="inline-flex items-center gap-1 p-1 bg-[#FBF9F5] border border-stone-300 rounded-lg"
+              >
+                {(
+                  [
+                    { code: 'en', label: 'English' },
+                    { code: 'hi', label: 'हिन्दी' },
+                    { code: 'sa', label: 'संस्कृतम्' },
+                  ] as { code: Language; label: string }[]
+                ).map((item) => (
+                  <button
+                    key={item.code}
+                    type="button"
+                    onClick={() => setLang(item.code)}
+                    className={`px-2.5 py-1.5 sm:py-1 min-h-[36px] sm:min-h-0 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      lang === item.code
+                        ? 'bg-[#9A3412] text-white'
+                        : 'text-[#44403C] hover:text-[#1C1917]'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
             </div>
+
+            <InstagramLogoLink
+              size="sm"
+              className="bg-[#FBF9F5] border border-stone-300"
+            />
           </div>
         </div>
       </div>
 
       <main className="flex-1">
+        {/* Sacred Mangal Torana (मङ्गल तोरण) — Mango Leaves & Marigold Portal Threshold */}
+        <MangalTorana />
+
+        {/* Auspicious Mangalacharan Invocation Crest */}
+        <div className="bg-temple-jaali pt-2">
+          <MangalacharanCrest lang={lang} />
+        </div>
+
+        {/* Auto-Moving Homepage Photo Slideshow Above Main Hero */}
+        <HeroSlideShowcase lang={lang} />
+
         {/* Institutional Hero Section — Real 2-Photo Editorial Diptych */}
-        <section className="py-12 sm:py-16 border-b border-stone-200">
-          <div className="max-w-[1240px] mx-auto px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+        <section className="py-8 sm:py-12 lg:py-14 bg-temple-jaali border-b border-[#D6C2A3]">
+          <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
               {/* Left 5 Columns: Editorial Typography & Primary CTAs */}
               <div className="lg:col-span-5 flex flex-col justify-between">
                 <div>
-                  <p className="text-xs uppercase tracking-widest font-medium text-[#9A3412] mb-3">
+                  <p className="text-xs uppercase tracking-widest font-medium text-[#9A3412] mb-2.5 sm:mb-3">
                     {copy.hero.kicker}
                   </p>
-                  <h1 className="font-serif-display text-4xl sm:text-5xl font-semibold text-[#1C1917] leading-[1.14] tracking-tight [text-wrap:balance]">
+                  <h1 className="font-serif-display text-3xl sm:text-5xl font-semibold text-[#1C1917] leading-[1.15] tracking-tight [text-wrap:balance]">
                     {copy.hero.title}
                   </h1>
-                  <p className="mt-5 text-base text-[#44403C] leading-relaxed">
+                  <p className="mt-4 sm:mt-5 text-sm sm:text-base text-[#44403C] leading-relaxed">
                     {copy.hero.subtitle}
                   </p>
 
                   {/* Primary & Secondary Action Controls */}
-                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                     <a
                       href="#virtual-darshan"
-                      className="px-5 py-3 bg-[#9A3412] hover:bg-[#7C2D12] text-white text-xs sm:text-sm font-medium rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+                      className="px-5 py-3 min-h-[46px] bg-[#9A3412] hover:bg-[#7C2D12] text-white text-sm font-medium rounded-lg transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
                     >
                       <Flame className="w-4 h-4 shrink-0" />
                       <span>{copy.hero.primaryCta}</span>
                     </a>
                     <a
                       href="#sacred-shrines"
-                      className="px-5 py-3 bg-[#EBE6DF] hover:bg-stone-300/80 text-[#1C1917] text-xs sm:text-sm font-medium rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+                      className="px-5 py-3 min-h-[46px] bg-[#EBE6DF] hover:bg-stone-300/80 text-[#1C1917] text-sm font-medium rounded-lg transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
                     >
                       <span>{copy.hero.secondaryCta}</span>
                       <ArrowRight className="w-4 h-4 shrink-0" />
@@ -239,8 +350,8 @@ export default function App() {
                 </div>
 
                 {/* Editorial Pull Quote */}
-                <div className="mt-10 pt-6 border-t border-stone-300">
-                  <p className="font-serif-display text-lg sm:text-xl italic text-[#292524] leading-relaxed">
+                <div className="mt-8 sm:mt-10 pt-5 sm:pt-6 border-t border-stone-300">
+                  <p className="font-serif-display text-base sm:text-xl italic text-[#292524] leading-relaxed">
                     {copy.hero.welcomeQuote}
                   </p>
                   <p className="mt-2 text-xs text-stone-500">
@@ -250,28 +361,32 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Right 7 Columns: Authentic 2-Photo Diptych (Exterior Mandir + Bal Hanuman Sanctum) */}
+              {/* Right 7 Columns: Authentic 2-Photo Diptych Framed in Subtle Temple Arches */}
               <div className="lg:col-span-7 flex flex-col justify-between">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 h-full">
-                  <div className="rounded-xl overflow-hidden border border-stone-300 bg-[#EBE6DF] aspect-[4/5] w-full">
-                    <ResilientImage
-                      src={IMAGES.mandirExterior}
-                      alt="Shree Bal Hanuman Puratan Mandir exterior under campus trees at IIT Indore"
-                      fallbackTitle={copy.topBar.brand}
-                      fallbackSubtitle={copy.utilityBar.locationValue}
-                      className="w-full h-full object-cover object-top"
-                      containerClassName="w-full h-full"
-                    />
+                <div className="grid grid-cols-2 gap-3 sm:gap-4 h-full">
+                  <div className="rounded-t-[32px] sm:rounded-t-[44px] rounded-b-xl p-1.5 bg-[#F5EFE2] border border-[#C8AD82] shadow-xs">
+                    <div className="rounded-t-[26px] sm:rounded-t-[38px] rounded-b-lg overflow-hidden bg-[#EBE6DF] aspect-[4/5] w-full">
+                      <ResilientImage
+                        src={IMAGES.mandirExterior}
+                        alt="Shree Bal Hanuman Puratan Mandir exterior under campus trees at IIT Indore"
+                        fallbackTitle={copy.topBar.brand}
+                        fallbackSubtitle={copy.utilityBar.locationValue}
+                        className="w-full h-full object-cover object-top"
+                        containerClassName="w-full h-full"
+                      />
+                    </div>
                   </div>
-                  <div className="rounded-xl overflow-hidden border border-stone-300 bg-[#EBE6DF] aspect-[4/5] w-full">
-                    <ResilientImage
-                      src={IMAGES.balHanumanGarbhagriha}
-                      alt="Shree Bal Hanuman Garbhagriha sanctum darshan at IIT Indore"
-                      fallbackTitle="Shree Bal Hanuman"
-                      fallbackSubtitle={copy.utilityBar.locationValue}
-                      className="w-full h-full object-cover object-center"
-                      containerClassName="w-full h-full"
-                    />
+                  <div className="rounded-t-[32px] sm:rounded-t-[44px] rounded-b-xl p-1.5 bg-[#F5EFE2] border border-[#C8AD82] shadow-xs">
+                    <div className="rounded-t-[26px] sm:rounded-t-[38px] rounded-b-lg overflow-hidden bg-[#EBE6DF] aspect-[4/5] w-full">
+                      <ResilientImage
+                        src={IMAGES.balHanumanGarbhagriha}
+                        alt="Shree Bal Hanuman Garbhagriha sanctum darshan at IIT Indore"
+                        fallbackTitle="Shree Bal Hanuman"
+                        fallbackSubtitle={copy.utilityBar.locationValue}
+                        className="w-full h-full object-cover object-center"
+                        containerClassName="w-full h-full"
+                      />
+                    </div>
                   </div>
                 </div>
                 <p className="text-xs font-serif-display italic text-stone-500 mt-2.5">
@@ -281,7 +396,7 @@ export default function App() {
             </div>
 
             {/* Full-Width 4-Column Sanctum & Campus Summary Strip Below Hero Split */}
-            <div className="mt-12 pt-8 border-t border-stone-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="mt-10 sm:mt-12 pt-7 sm:pt-8 border-t border-stone-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
               <div>
                 <span className="text-xs font-mono-tabular uppercase tracking-widest text-[#9A3412] block">
                   01 / RAKSHAKA BAL HANUMAN
@@ -366,45 +481,49 @@ export default function App() {
         </section>
 
         {/* Chapter I: The Three Sacred Sanctums & Living Altars */}
-        <section id="sacred-shrines" className="py-20 bg-[#FBF9F5]">
-          <div className="max-w-[1240px] mx-auto px-6">
-            <div className="max-w-3xl mb-14">
+        <section id="sacred-shrines" className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-[#FBF8F1]">
+          <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+            <SacredLotusDivider symbol="trishul" className="mb-8 sm:mb-10" />
+
+            <div className="max-w-3xl mb-10 sm:mb-14">
               <p className="text-xs uppercase tracking-widest font-medium text-[#9A3412] mb-2">
                 {copy.shrinesSection.kicker}
               </p>
-              <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#1C1917] tracking-tight [text-wrap:balance]">
+              <h2 className="font-serif-display text-2xl sm:text-4xl font-semibold text-[#1C1917] tracking-tight [text-wrap:balance]">
                 {copy.shrinesSection.title}
               </h2>
-              <p className="mt-3 text-base text-[#57534E] leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-[#57534E] leading-relaxed">
                 {copy.shrinesSection.intro}
               </p>
             </div>
 
-            <div className="space-y-16">
+            <div className="space-y-12 sm:space-y-16">
               {SHRINES.map((shrine, idx) => (
                 <article
                   key={shrine.id}
-                  className="pt-10 first:pt-0 border-t border-stone-200 first:border-t-0 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start"
+                  className="pt-8 sm:pt-10 first:pt-0 border-t border-[#D6C2A3]/80 first:border-t-0 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-start"
                 >
-                  {/* Image Column — Natural 4:5 Portrait Frame matching real sanctum photos */}
+                  {/* Image Column — Garbhagriha Temple Arch Portrait Frame */}
                   <div
                     className={`lg:col-span-5 ${
                       idx % 2 === 1 ? 'lg:order-2' : ''
                     }`}
                   >
-                    <div className="rounded-xl overflow-hidden border border-stone-300 aspect-[4/5] bg-[#EBE6DF]">
-                      <ResilientImage
-                        src={shrine.image}
-                        alt={shrine.name[lang]}
-                        fallbackTitle={shrine.name[lang]}
-                        fallbackSubtitle={shrine.subtitle[lang]}
-                        className={`w-full h-full object-cover ${
-                          shrine.imagePosition || 'object-center'
-                        }`}
-                        containerClassName="w-full h-full"
-                      />
+                    <div className="rounded-t-[44px] sm:rounded-t-[56px] rounded-b-xl p-2 bg-[#F5EFE2] border-2 border-[#C8AD82] shadow-xs">
+                      <div className="rounded-t-[36px] sm:rounded-t-[48px] rounded-b-lg overflow-hidden aspect-[4/5] bg-[#EBE6DF]">
+                        <ResilientImage
+                          src={shrine.image}
+                          alt={shrine.name[lang]}
+                          fallbackTitle={shrine.name[lang]}
+                          fallbackSubtitle={shrine.subtitle[lang]}
+                          className={`w-full h-full object-cover ${
+                            shrine.imagePosition || 'object-center'
+                          }`}
+                          containerClassName="w-full h-full"
+                        />
+                      </div>
                     </div>
-                    <p className="text-xs font-serif-display italic text-stone-500 mt-2">
+                    <p className="text-xs font-serif-display italic text-stone-500 mt-2.5 text-center sm:text-left">
                       {shrine.index} · {shrine.sanctumNote[lang]}
                     </p>
                   </div>
@@ -416,6 +535,13 @@ export default function App() {
                     }`}
                   >
                     <div className="flex items-center gap-2 text-xs text-[#9A3412] font-mono-tabular uppercase tracking-widest">
+                      {shrine.id === 'bal_hanuman' ? (
+                        <BrassDeepamIcon className="w-5 h-5 text-[#9A3412] shrink-0" />
+                      ) : shrine.id === 'mahadeva' ? (
+                        <BilvaTrishulIcon className="w-5 h-5 text-[#9A3412] shrink-0" />
+                      ) : (
+                        <PadmaMandalaIcon className="w-5 h-5 text-[#9A3412] shrink-0" />
+                      )}
                       <span>SANCTUM {shrine.index}</span>
                       <span aria-hidden="true">·</span>
                       <span>{shrine.subtitle[lang]}</span>
@@ -491,22 +617,17 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => handleOpenDarshanForShrine(shrine.id)}
-                        className="px-4 py-2.5 bg-[#1C1917] hover:bg-stone-800 text-[#FBF9F5] text-xs font-medium rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                        className="px-4 py-2.5 min-h-[44px] bg-[#1C1917] hover:bg-stone-800 text-[#FBF9F5] text-xs sm:text-sm font-medium rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         <Flame className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                         <span>{copy.shrinesSection.enterDarshanBtn}</span>
                       </button>
 
                       {shrine.id === 'bal_hanuman' && (
-                        <a
-                          href={INSTAGRAM_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="px-4 py-2.5 bg-[#EBE6DF] hover:bg-stone-300/80 text-[#9A3412] text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
-                        >
-                          <span>{INSTAGRAM_HANDLE}</span>
-                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                        </a>
+                        <InstagramLogoLink
+                          size="md"
+                          className="bg-[#EBE6DF] hover:bg-stone-300/80"
+                        />
                       )}
                     </div>
                   </div>
@@ -524,16 +645,18 @@ export default function App() {
         />
 
         {/* Chapter III: Vyakaran Mandapam, Weekly Friday Sundarkand Path & Seasonal Pujas */}
-        <section id="vyakaran-mandapam" className="py-20 bg-[#FBF9F5]">
-          <div className="max-w-[1240px] mx-auto px-6">
-            <div className="max-w-3xl mb-12">
+        <section id="vyakaran-mandapam" className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-temple-jaali">
+          <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+            <SacredLotusDivider symbol="lotus" className="mb-8 sm:mb-10" />
+
+            <div className="max-w-3xl mb-10 sm:mb-12">
               <p className="text-xs uppercase tracking-widest font-medium text-[#9A3412] mb-2">
                 {copy.mandapamSection.kicker}
               </p>
-              <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#1C1917] tracking-tight [text-wrap:balance]">
+              <h2 className="font-serif-display text-2xl sm:text-4xl font-semibold text-[#1C1917] tracking-tight [text-wrap:balance]">
                 {copy.mandapamSection.title}
               </h2>
-              <p className="mt-3 text-base text-[#57534E] leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-[#57534E] leading-relaxed">
                 {copy.mandapamSection.intro}
               </p>
             </div>
@@ -541,27 +664,34 @@ export default function App() {
             {/* Actual Vyakaran Mandapam ("व्याकरण मण्डपम") Feature Split */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-14">
               <div className="lg:col-span-6 flex flex-col justify-between">
-                <div className="rounded-xl overflow-hidden border border-stone-300 aspect-[4/5] max-h-[560px] w-full bg-[#EBE6DF]">
-                  <ResilientImage
-                    src={IMAGES.vyakaranMandapam}
-                    alt="Vyakaran Mandapam (व्याकरण मण्डपम) with devotees gathered at IIT Indore"
-                    fallbackTitle={copy.topBar.navMandapam}
-                    fallbackSubtitle={copy.mandapamSection.fridayBannerTitle}
-                    className="w-full h-full object-cover object-center"
-                    containerClassName="w-full h-full"
-                  />
+                <div className="rounded-t-[36px] rounded-b-xl p-1.5 bg-[#F5EFE2] border-2 border-[#C8AD82]">
+                  <div className="rounded-t-[30px] rounded-b-lg overflow-hidden aspect-[4/5] max-h-[560px] w-full bg-[#EBE6DF]">
+                    <ResilientImage
+                      src={IMAGES.vyakaranMandapam}
+                      alt="Vyakaran Mandapam (व्याकरण मण्डपम) with devotees gathered at IIT Indore"
+                      fallbackTitle={copy.topBar.navMandapam}
+                      fallbackSubtitle={copy.mandapamSection.fridayBannerTitle}
+                      className="w-full h-full object-cover object-center"
+                      containerClassName="w-full h-full"
+                    />
+                  </div>
                 </div>
                 <p className="text-xs font-serif-display italic text-stone-500 mt-2">
                   {copy.mandapamSection.figureCaption}
                 </p>
               </div>
 
-              {/* Weekly Friday Sundarkand Path Dedicated Panel */}
-              <div className="lg:col-span-6 bg-[#F7F4EE] border border-stone-300 rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+              {/* Weekly Friday Sundarkand Path Dedicated Pothi Panel */}
+              <div className="lg:col-span-6 temple-pothi-card rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+                <PothiCornerOrnament position="tl" />
+                <PothiCornerOrnament position="tr" />
+                <PothiCornerOrnament position="bl" />
+                <PothiCornerOrnament position="br" />
                 <div>
-                  <p className="text-xs uppercase tracking-widest font-mono-tabular text-[#9A3412] font-semibold">
-                    {copy.mandapamSection.fridayBannerKicker}
-                  </p>
+                  <div className="flex items-center gap-2 text-xs uppercase tracking-widest font-mono-tabular text-[#9A3412] font-semibold">
+                    <KalashaIcon className="w-5 h-5 text-[#9A3412] shrink-0" />
+                    <span>{copy.mandapamSection.fridayBannerKicker}</span>
+                  </div>
                   <h3 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#1C1917] mt-2">
                     {copy.mandapamSection.fridayBannerTitle}
                   </h3>
@@ -570,8 +700,8 @@ export default function App() {
                   </p>
 
                   {/* Doha Verse Highlight */}
-                  <div className="mt-5 py-4 border-y border-stone-300/80">
-                    <p className="font-serif-display text-base sm:text-lg text-[#1C1917] font-medium leading-relaxed">
+                  <div className="mt-5 py-4 border-y border-[#D6C2A3]">
+                    <p className="font-serif-display text-base sm:text-lg text-[#9A3412] font-semibold leading-relaxed">
                       “जामवंत के बचन सुहाए । सुनि हनुमंत हृदय अति भाए ॥”
                     </p>
                     <p className="text-xs text-stone-500 mt-1">
@@ -602,7 +732,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setFridayRegistered(true)}
-                      className="w-full py-2.5 px-4 bg-[#9A3412] hover:bg-[#7C2D12] text-white text-xs font-medium rounded-lg transition-colors cursor-pointer"
+                      className="w-full py-3 px-4 min-h-[44px] bg-[#9A3412] hover:bg-[#7C2D12] text-white text-xs sm:text-sm font-medium rounded-lg transition-colors cursor-pointer"
                     >
                       {copy.mandapamSection.fridayJoinBtn}
                     </button>
@@ -613,7 +743,7 @@ export default function App() {
                     onClick={() =>
                       handleSelectSevaAndScroll('sundarkand_prasad')
                     }
-                    className="w-full py-2 px-4 bg-[#EBE6DF] hover:bg-stone-300/80 text-[#1C1917] text-xs font-medium rounded-lg transition-colors cursor-pointer"
+                    className="w-full py-2.5 px-4 min-h-[44px] bg-[#EBE6DF] hover:bg-stone-300/80 text-[#1C1917] text-xs sm:text-sm font-medium rounded-lg transition-colors cursor-pointer"
                   >
                     Sponsor Friday Sundarkand Maha-Prasad (₹1,100)
                   </button>
@@ -629,7 +759,7 @@ export default function App() {
 
             {/* Interactive Filter Bar for Vyakaran Mandapam Pujas & Gatherings */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-stone-200 mb-8">
-              <h3 className="font-serif-display text-2xl font-semibold text-[#1C1917]">
+              <h3 className="font-serif-display text-xl sm:text-2xl font-semibold text-[#1C1917]">
                 {lang === 'en'
                   ? 'Annual Utsav & Satsang Calendar at Vyakaran Mandapam'
                   : lang === 'hi'
@@ -637,7 +767,7 @@ export default function App() {
                   : 'व्याकरणमण्डपस्य वार्षिक-उत्सव-सत्सङ्गपञ्चाङ्गम्'}
               </h3>
 
-              <div className="inline-flex items-center gap-1 p-1 bg-[#EBE6DF] rounded-lg self-start sm:self-auto">
+              <div className="flex sm:inline-flex items-center gap-1 p-1 bg-[#EBE6DF] rounded-lg overflow-x-auto max-w-full self-start sm:self-auto">
                 {(
                   [
                     { id: 'all', label: copy.mandapamSection.filterAll },
@@ -652,7 +782,7 @@ export default function App() {
                     key={tab.id}
                     type="button"
                     onClick={() => setMandapamFilter(tab.id)}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       mandapamFilter === tab.id
                         ? 'bg-[#1C1917] text-[#FBF9F5]'
                         : 'text-[#44403C] hover:text-[#1C1917]'
@@ -709,22 +839,24 @@ export default function App() {
           </div>
         </section>
 
-        {/* Official Instagram Darshan Chronicle & Real Campus Photo Gallery (@shreebalhanumanmandiriitindore) */}
+        {/* Campus Utsav & Darshan Gallery with Clickable Instagram Logo */}
         <section
           id="instagram-darshan"
-          className="py-20 bg-[#F7F4EE] border-t border-stone-200"
+          className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-chandan-surface border-t border-[#D6C2A3]"
         >
-          <div className="max-w-[1240px] mx-auto px-6">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 pb-6 border-b border-stone-300">
+          <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+            <SacredLotusDivider symbol="lotus" className="mb-8 sm:mb-10" />
+
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10 pb-6 border-b border-[#D6C2A3]">
               <div className="max-w-2xl">
                 <p className="text-xs uppercase tracking-widest font-medium text-[#9A3412] mb-2">
                   {lang === 'en'
-                    ? 'OFFICIAL INSTAGRAM ARCHIVE · SHREE BAL HANUMAN MANDIR IIT INDORE'
+                    ? 'CAMPUS PHOTO ARCHIVE · SHREE BAL HANUMAN MANDIR IIT INDORE'
                     : lang === 'hi'
-                    ? 'आधिकारिक इंस्टाग्राम दर्शन संग्रह · श्री बाल हनुमान मन्दिर आईआईटी इन्दौर'
-                    : 'आधिकारिक-इन्स्टाग्राम-दर्शनसङ्ग्रहः · श्रीबालहनुमन्मन्दिरम् भा.प्रौ.सं. इन्दौरम्'}
+                    ? 'परिसर चित्र संग्रह · श्री बाल हनुमान मन्दिर आईआईटी इन्दौर'
+                    : 'परिसरचित्रसङ्ग्रहः · श्रीबालहनुमन्मन्दिरम् भा.प्रौ.सं. इन्दौरम्'}
                 </p>
-                <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#1C1917] tracking-tight [text-wrap:balance]">
+                <h2 className="font-serif-display text-2xl sm:text-4xl font-semibold text-[#1C1917] tracking-tight [text-wrap:balance]">
                   {lang === 'en'
                     ? 'Authentic Campus Utsav & Darshan Gallery'
                     : lang === 'hi'
@@ -733,64 +865,23 @@ export default function App() {
                 </h2>
                 <p className="mt-2 text-sm text-[#57534E] leading-relaxed">
                   {lang === 'en'
-                    ? 'Real moments from @shreebalhanumanmandiriitindore — daily shringar, Hanuman Janmotsav, Ram Lalla Pran-Pratishtha Havan, Diwali Deepotsav, Durga Pujo, Ganeshotsav, Holika Dahan, and Vijayadashami. Click any photograph to inspect full view.'
+                    ? 'Real moments from our campus temple community — daily shringar, Hanuman Janmotsav, Ram Lalla Pran-Pratishtha Havan, Diwali Deepotsav, Durga Pujo, Ganeshotsav, Holika Dahan, and Vijayadashami. Tap any photograph to inspect full view.'
                     : lang === 'hi'
-                    ? '@shreebalhanumanmandiriitindore से प्रत्यक्ष क्षण — नित्य श्रृंगार, हनुमान जन्मोत्सव, राम लला प्राण-प्रतिष्ठा हवन, दीपावली दीपोत्सव, दुर्गा पूजो, गणेशोत्सव, होलिका दहन एवं विजयादशमी। पूर्ण दर्शन हेतु किसी भी चित्र पर क्लिक करें।'
-                    : '@shreebalhanumanmandiriitindore पृष्ठतः प्रत्यक्षदृश्यानि — नित्यशृङ्गारः, हनुमज्जन्मोत्सवः, हवनयज्ञः, दीपावली-दीपोत्सवः, दुर्गापूजा, गणेशोत्सवः, होलिकादहनं विजयादशमी च।'}
+                    ? 'परिसर मन्दिर परिवार के प्रत्यक्ष क्षण — नित्य श्रृंगार, हनुमान जन्मोत्सव, राम लला प्राण-प्रतिष्ठा हवन, दीपावली दीपोत्सव, दुर्गा पूजो, गणेशोत्सव, होलिका दहन एवं विजयादशमी। पूर्ण दर्शन हेतु किसी भी चित्र पर टैप करें।'
+                    : 'परिसरमन्दिरपरिवारस्य प्रत्यक्षदृश्यानि — नित्यशृङ्गारः, हनुमज्जन्मोत्सवः, हवनयज्ञः, दीपावली-दीपोत्सवः, दुर्गापूजा, गणेशोत्सवः, होलिकादहनं विजयादशमी च।'}
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 shrink-0">
-                <a
-                  href={INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-3 bg-[#9A3412] hover:bg-[#7C2D12] text-white text-xs sm:text-sm font-medium rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
-                >
-                  <span>
-                    {lang === 'en'
-                      ? 'Follow @shreebalhanumanmandiriitindore'
-                      : lang === 'hi'
-                      ? '@shreebalhanumanmandiriitindore से जुड़ें'
-                      : '@shreebalhanumanmandiriitindore पृष्ठं पश्यत'}
-                  </span>
-                  <ExternalLink className="w-4 h-4 shrink-0" />
-                </a>
+              <div className="flex items-center shrink-0">
+                <InstagramLogoLink
+                  size="lg"
+                  className="bg-[#FBF9F5] border border-stone-300 shadow-xs"
+                />
               </div>
-            </div>
-
-            {/* Direct Official Instagram URL Ribbon */}
-            <div className="mb-8 p-4 bg-[#FBF9F5] border border-stone-300 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="uppercase tracking-wider text-stone-500 font-semibold">
-                  {lang === 'en'
-                    ? 'Official Instagram Link:'
-                    : lang === 'hi'
-                    ? 'आधिकारिक इंस्टाग्राम लिंक:'
-                    : 'आधिकारिक-इन्स्टाग्राम-सम्पर्कसूत्रम्:'}
-                </span>
-                <a
-                  href={INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono-tabular text-[#9A3412] font-medium underline break-all hover:text-[#7C2D12]"
-                >
-                  {INSTAGRAM_URL}
-                </a>
-              </div>
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#1C1917] font-semibold hover:text-[#9A3412] inline-flex items-center gap-1 whitespace-nowrap shrink-0"
-              >
-                <span>Open on Instagram</span>
-                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-              </a>
             </div>
 
             {/* 3-Column Photo Archive Grid of 9 Real Cropped Photos */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {INSTAGRAM_GALLERY.map((item) => (
                 <div
                   key={item.id}
@@ -812,16 +903,16 @@ export default function App() {
                         }`}
                         containerClassName="w-full h-full"
                       />
-                      <span className="absolute bottom-2.5 right-2.5 bg-black/70 text-white p-1.5 rounded-md opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="absolute bottom-2.5 right-2.5 bg-black/70 text-white p-1.5 rounded-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                         <ZoomIn className="w-4 h-4" />
                       </span>
                     </button>
 
-                    <div className="p-5">
+                    <div className="p-4 sm:p-5">
                       <p className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#9A3412]">
                         {item.dateTag[lang]}
                       </p>
-                      <h3 className="font-serif-display text-xl font-semibold text-[#1C1917] mt-1">
+                      <h3 className="font-serif-display text-lg sm:text-xl font-semibold text-[#1C1917] mt-1">
                         {item.title[lang]}
                       </h3>
                       <p className="text-xs text-[#44403C] mt-1.5 leading-relaxed">
@@ -829,19 +920,9 @@ export default function App() {
                       </p>
                     </div>
                   </div>
-                  <div className="px-5 py-3 border-t border-stone-200/80 flex items-center justify-between text-[11px] text-stone-500">
-                    <span className="font-mono-tabular">
-                      {INSTAGRAM_HANDLE}
-                    </span>
-                    <a
-                      href={INSTAGRAM_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[#9A3412] font-medium hover:underline"
-                    >
-                      <span>Instagram</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
+                  <div className="px-4 sm:px-5 py-2.5 border-t border-stone-200/80 flex items-center justify-between text-[11px] text-stone-500">
+                    <span>IIT Indore Mandir Complex</span>
+                    <InstagramLogoLink size="sm" />
                   </div>
                 </div>
               ))}
@@ -852,17 +933,24 @@ export default function App() {
         {/* Chapter IV: Gau Mata Seva Section — Editorial Monument Layout (Zero AI Images) */}
         <section
           id="gau-seva"
-          className="py-20 bg-[#FBF9F5] border-t border-stone-200"
+          className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-temple-jaali border-t border-[#D6C2A3]"
         >
-          <div className="max-w-[1240px] mx-auto px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+          <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+            <SacredLotusDivider symbol="om" className="mb-8 sm:mb-10" />
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
               {/* Left 5 Columns: Dignified Editorial Gau Vandana Shloka & Courtyard Monument */}
-              <div className="lg:col-span-5 bg-[#F7F4EE] border border-stone-300 rounded-xl p-8 flex flex-col justify-between">
+              <div className="lg:col-span-5 temple-pothi-card rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+                <PothiCornerOrnament position="tl" />
+                <PothiCornerOrnament position="tr" />
+                <PothiCornerOrnament position="bl" />
+                <PothiCornerOrnament position="br" />
                 <div>
-                  <p className="text-xs font-mono-tabular uppercase tracking-widest text-[#14532D] font-semibold">
-                    GAU VANDANA · VEDIC INVOCATION
-                  </p>
-                  <p className="mt-6 font-serif-display text-2xl sm:text-3xl text-[#1C1917] leading-relaxed font-semibold">
+                  <div className="flex items-center gap-2 text-xs font-mono-tabular uppercase tracking-widest text-[#14532D] font-semibold">
+                    <PadmaMandalaIcon className="w-5 h-5 text-[#14532D] shrink-0" />
+                    <span>GAU VANDANA · VEDIC INVOCATION</span>
+                  </div>
+                  <p className="mt-5 sm:mt-6 font-serif-display text-xl sm:text-3xl text-[#1C1917] leading-relaxed font-semibold">
                     मातरः सर्वभूतानां गावः सर्वसुखप्रदाः ।
                     <br />
                     वृद्धिमाकाङ्क्षता नित्यं गावः कार्याः प्रदक्षिणाः ॥
@@ -881,7 +969,7 @@ export default function App() {
                 </div>
 
                 {/* Real Campus Evening Deepotsav Thumbnail showing the Temple Courtyard */}
-                <div className="mt-8 pt-6 border-t border-stone-300">
+                <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-stone-300">
                   <div className="rounded-lg overflow-hidden border border-stone-300 aspect-[16/10] bg-[#EBE6DF]">
                     <ResilientImage
                       src={IMAGES.diwaliOmDeepotsav}
@@ -903,14 +991,14 @@ export default function App() {
                   <p className="text-xs uppercase tracking-widest font-medium text-[#14532D] mb-2">
                     {copy.gauSevaSection.kicker}
                   </p>
-                  <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#1C1917] tracking-tight [text-wrap:balance]">
+                  <h2 className="font-serif-display text-2xl sm:text-4xl font-semibold text-[#1C1917] tracking-tight [text-wrap:balance]">
                     {copy.gauSevaSection.title}
                   </h2>
                   <p className="text-sm font-medium text-[#78350F] mt-1">
                     {copy.gauSevaSection.subtitle}
                   </p>
 
-                  <p className="mt-5 text-base text-[#44403C] leading-relaxed">
+                  <p className="mt-4 sm:mt-5 text-sm sm:text-base text-[#44403C] leading-relaxed">
                     {copy.gauSevaSection.description1}
                   </p>
                   <p className="mt-3 text-sm text-[#57534E] leading-relaxed">
@@ -918,7 +1006,7 @@ export default function App() {
                   </p>
 
                   {/* Daily Gograsa Schedule & Care Box */}
-                  <div className="mt-8 p-6 bg-[#F7F4EE] border border-stone-300 rounded-xl space-y-3">
+                  <div className="mt-6 sm:mt-8 p-5 sm:p-6 bg-[#F7F4EE] border border-stone-300 rounded-xl space-y-3">
                     <h3 className="font-serif-display text-xl font-semibold text-[#1C1917]">
                       {copy.gauSevaSection.scheduleTitle}
                     </h3>
@@ -937,11 +1025,11 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="mt-8">
+                <div className="mt-6 sm:mt-8">
                   <button
                     type="button"
                     onClick={() => handleSelectSevaAndScroll('gograsa')}
-                    className="px-5 py-3 bg-[#14532D] hover:bg-emerald-950 text-white text-xs sm:text-sm font-medium rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                    className="w-full sm:w-auto px-5 py-3 min-h-[46px] bg-[#14532D] hover:bg-emerald-950 text-white text-sm font-medium rounded-lg transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <Heart className="w-4 h-4 shrink-0" />
                     <span>{copy.gauSevaSection.bookGograsaBtn}</span>
@@ -961,17 +1049,17 @@ export default function App() {
         {/* Chapter VI: Visitor Guide & Campus Location Near Sports Complex */}
         <section
           id="visit-grounds"
-          className="py-20 bg-[#FBF9F5] border-t border-stone-200"
+          className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-[#FBF9F5] border-t border-stone-200"
         >
-          <div className="max-w-[1240px] mx-auto px-6">
-            <div className="max-w-3xl mb-12">
+          <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+            <div className="max-w-3xl mb-10 sm:mb-12">
               <p className="text-xs uppercase tracking-widest font-medium text-[#9A3412] mb-2">
                 {copy.visitSection.kicker}
               </p>
-              <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#1C1917] tracking-tight [text-wrap:balance]">
+              <h2 className="font-serif-display text-2xl sm:text-4xl font-semibold text-[#1C1917] tracking-tight [text-wrap:balance]">
                 {copy.visitSection.title}
               </h2>
-              <p className="mt-3 text-base text-[#57534E] leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-[#57534E] leading-relaxed">
                 {copy.visitSection.intro}
               </p>
             </div>
@@ -1015,16 +1103,18 @@ export default function App() {
                 <p className="mt-2 text-sm text-[#44403C] leading-relaxed">
                   {copy.visitSection.etiquetteText}
                 </p>
-                <div className="mt-4 pt-3 border-t border-stone-200">
-                  <a
-                    href={INSTAGRAM_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-semibold text-[#9A3412] hover:underline inline-flex items-center gap-1.5"
-                  >
-                    <span>Instagram: {INSTAGRAM_HANDLE}</span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                  </a>
+                <div className="mt-4 pt-3 border-t border-stone-200 flex items-center justify-between">
+                  <span className="text-xs text-stone-500">
+                    {lang === 'en'
+                      ? 'Connect with the temple community'
+                      : lang === 'hi'
+                      ? 'मन्दिर परिवार से जुड़ें'
+                      : 'मन्दिरपरिवारेण सह युज्यताम्'}
+                  </span>
+                  <InstagramLogoLink
+                    size="md"
+                    className="bg-[#EBE6DF] hover:bg-stone-300/80"
+                  />
                 </div>
               </div>
             </div>
@@ -1032,34 +1122,36 @@ export default function App() {
         </section>
       </main>
 
+      {/* Nagara Shikhara Temple Horizon Crowning the Footer */}
+      <TempleShikharaHorizon />
+
       {/* Quiet Editorial Institutional Footer */}
-      <footer className="bg-[#1C1917] text-[#D6CEBE] py-12 border-t border-stone-800">
-        <div className="max-w-[1240px] mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <p className="font-serif-display text-lg sm:text-xl text-[#FBF9F5]">
-              {copy.visitSection.footerMantra}
-            </p>
-            <p className="text-xs text-stone-400 mt-1.5">
-              {copy.visitSection.footerSub}
-            </p>
-            <p className="text-xs text-stone-400 mt-1">
-              Official Instagram:{' '}
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-amber-300 hover:underline font-mono-tabular"
-              >
-                {INSTAGRAM_URL}
-              </a>
-            </p>
+      <footer className="bg-[#1C1917] text-[#D6CEBE] py-10 sm:py-12">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="flex items-start gap-3">
+            <BrassDeepamIcon className="w-7 h-7 text-amber-400 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-serif-display text-lg sm:text-xl text-[#FBF9F5]">
+                {copy.visitSection.footerMantra}
+              </p>
+              <p className="text-xs text-stone-400 mt-1.5">
+                {copy.visitSection.footerSub}
+              </p>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs text-stone-400">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-stone-400">
+            <InstagramLogoLink
+              size="md"
+              className="bg-stone-800/80 hover:bg-stone-700"
+            />
+            <span aria-hidden="true" className="text-stone-600">
+              |
+            </span>
             <button
               type="button"
               onClick={() => setLang('en')}
-              className={`hover:text-white cursor-pointer ${
+              className={`py-2 px-1.5 min-h-[40px] hover:text-white cursor-pointer ${
                 lang === 'en' ? 'text-amber-300 font-semibold' : ''
               }`}
             >
@@ -1069,7 +1161,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setLang('hi')}
-              className={`hover:text-white cursor-pointer ${
+              className={`py-2 px-1.5 min-h-[40px] hover:text-white cursor-pointer ${
                 lang === 'hi' ? 'text-amber-300 font-semibold' : ''
               }`}
             >
@@ -1079,7 +1171,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setLang('sa')}
-              className={`hover:text-white cursor-pointer ${
+              className={`py-2 px-1.5 min-h-[40px] hover:text-white cursor-pointer ${
                 lang === 'sa' ? 'text-amber-300 font-semibold' : ''
               }`}
             >
@@ -1088,7 +1180,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="max-w-[1240px] mx-auto px-6 mt-8 pt-5 border-t border-stone-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-stone-400">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mt-8 pt-5 border-t border-stone-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-stone-400">
           <p className="text-stone-300">
             {lang === 'en'
               ? 'Designed and developed by Buddhodev Ghosh (CRDT, IIT Indore)'
@@ -1109,18 +1201,18 @@ export default function App() {
           aria-modal="true"
           aria-label={lightboxItem.title[lang]}
           onClick={() => setLightboxItem(null)}
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}
             className="bg-[#FBF9F5] text-[#1C1917] rounded-xl overflow-hidden max-w-3xl w-full max-h-[92vh] flex flex-col border border-stone-700"
           >
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-stone-200">
-              <div>
+            <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-stone-200">
+              <div className="min-w-0">
                 <p className="text-[11px] font-mono-tabular uppercase tracking-wider text-[#9A3412]">
                   {lightboxItem.dateTag[lang]}
                 </p>
-                <h3 className="font-serif-display text-lg sm:text-xl font-semibold text-[#1C1917]">
+                <h3 className="font-serif-display text-lg sm:text-xl font-semibold text-[#1C1917] truncate">
                   {lightboxItem.title[lang]}
                 </h3>
               </div>
@@ -1128,29 +1220,24 @@ export default function App() {
                 type="button"
                 onClick={() => setLightboxItem(null)}
                 aria-label="Close full image view"
-                className="p-2 rounded-lg text-stone-600 hover:text-stone-900 hover:bg-stone-200 cursor-pointer"
+                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-stone-600 hover:text-stone-900 hover:bg-stone-200 cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="bg-[#141210] flex-1 overflow-auto flex items-center justify-center p-3">
+            <div className="bg-[#141210] flex-1 overflow-auto flex items-center justify-center p-2 sm:p-3">
               <img
                 src={lightboxItem.image}
                 alt={lightboxItem.title[lang]}
-                className="max-h-[68vh] w-auto object-contain rounded"
+                className="max-h-[62vh] sm:max-h-[68vh] w-auto object-contain rounded"
               />
             </div>
-            <div className="px-5 py-3.5 border-t border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <div className="px-4 sm:px-5 py-3 border-t border-stone-200 flex items-center justify-between gap-3 text-xs">
               <p className="text-[#44403C]">{lightboxItem.caption[lang]}</p>
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#9A3412] font-semibold hover:underline inline-flex items-center gap-1 whitespace-nowrap shrink-0"
-              >
-                <span>{INSTAGRAM_HANDLE}</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+              <InstagramLogoLink
+                size="sm"
+                className="bg-[#EBE6DF] hover:bg-stone-300/80"
+              />
             </div>
           </div>
         </div>

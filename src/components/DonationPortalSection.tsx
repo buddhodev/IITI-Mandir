@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { CheckCircle2, HeartHandshake, FileText } from 'lucide-react';
+import { CheckCircle2, HeartHandshake } from 'lucide-react';
 import { Language, SEVA_TIERS, SevaTier, UI_COPY } from '../data/templeContent';
+import {
+  KalashaIcon,
+  PothiCornerOrnament,
+  SacredLotusDivider,
+} from './SanskritiMotifs';
 
 interface DonationPortalProps {
   lang: Language;
@@ -86,27 +91,34 @@ export const DonationPortalSection: React.FC<DonationPortalProps> = ({
   return (
     <section
       id="seva-donation"
-      className="py-20 bg-[#F7F4EE] border-t border-stone-200"
+      className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-chandan-surface border-t border-[#D6C2A3]"
     >
-      <div className="max-w-[1240px] mx-auto px-6">
-        <div className="max-w-3xl mb-12">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+        <SacredLotusDivider symbol="kalasha" className="mb-8 sm:mb-10" />
+
+        <div className="max-w-3xl mb-10 sm:mb-12">
           <p className="text-xs uppercase tracking-widest font-medium text-[#9A3412] mb-2">
             {copy.kicker}
           </p>
-          <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#1C1917] tracking-tight [text-wrap:balance]">
+          <h2 className="font-serif-display text-2xl sm:text-4xl font-semibold text-[#1C1917] tracking-tight [text-wrap:balance]">
             {copy.title}
           </h2>
-          <p className="mt-3 text-base text-[#57534E] leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#57534E] leading-relaxed">
             {copy.intro}
           </p>
         </div>
 
         {receipt ? (
-          /* Official Seva Sankalpa Patra Receipt Card */
-          <div className="max-w-2xl mx-auto bg-[#FBF9F5] border border-stone-300 rounded-xl p-8 shadow-xs">
-            <div className="flex items-start justify-between gap-4 pb-6 border-b border-stone-300">
+          /* Official Seva Sankalpa Patra Receipt Card — Authentic Pothi Patra Styling */
+          <div className="max-w-2xl mx-auto temple-pothi-card rounded-xl p-6 sm:p-9 shadow-sm">
+            <PothiCornerOrnament position="tl" />
+            <PothiCornerOrnament position="tr" />
+            <PothiCornerOrnament position="bl" />
+            <PothiCornerOrnament position="br" />
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 pb-5 sm:pb-6 border-b border-[#D6C2A3]">
               <div>
                 <div className="flex items-center gap-2 text-emerald-800 text-xs font-semibold uppercase tracking-widest mb-1">
+                  <KalashaIcon className="w-5 h-5 text-[#9A3412] shrink-0" />
                   <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
                   <span>Sankalpa Recorded</span>
                 </div>
@@ -117,7 +129,7 @@ export const DonationPortalSection: React.FC<DonationPortalProps> = ({
                   {copy.receiptSubtitle}
                 </p>
               </div>
-              <div className="text-right font-mono-tabular">
+              <div className="sm:text-right font-mono-tabular">
                 <span className="text-[11px] uppercase tracking-wider text-stone-500 block">
                   {copy.receiptIdLabel}
                 </span>
@@ -247,7 +259,7 @@ export const DonationPortalSection: React.FC<DonationPortalProps> = ({
                 <label className="block text-xs font-medium text-stone-700 mb-1.5">
                   {copy.customAmountLabel}
                 </label>
-                <div className="relative max-w-xs">
+                <div className="relative sm:max-w-xs">
                   <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500 font-mono-tabular text-sm">
                     ₹
                   </span>
@@ -258,24 +270,31 @@ export const DonationPortalSection: React.FC<DonationPortalProps> = ({
                     value={customAmount}
                     onChange={(e) => setCustomAmount(e.target.value)}
                     placeholder="e.g. 251, 1500, 11000"
-                    className="w-full pl-8 pr-4 py-2 text-sm font-mono-tabular bg-[#FBF9F5] border border-stone-300 rounded-lg focus:outline-none focus:border-[#9A3412]"
+                    className="w-full pl-8 pr-4 py-2.5 text-base sm:text-sm font-mono-tabular bg-[#FBF9F5] border border-stone-300 rounded-lg focus:outline-none focus:border-[#9A3412]"
                   />
                 </div>
               </div>
             </div>
 
             {/* Right 5 Columns: Devotee Sankalpa Details & Submission */}
-            <div className="lg:col-span-5 bg-[#FBF9F5] border border-stone-300 rounded-xl p-6 sm:p-8 space-y-4">
-              <div className="pb-4 border-b border-stone-200 flex items-center justify-between">
-                <div>
-                  <span className="text-xs text-stone-500 block">
-                    Selected Seva Sankalpa
-                  </span>
-                  <h4 className="font-serif-display text-lg font-semibold text-[#1C1917]">
-                    {activeTier.title[lang]}
-                  </h4>
+            <div className="lg:col-span-5 temple-pothi-card rounded-xl p-6 sm:p-8 space-y-4">
+              <PothiCornerOrnament position="tl" />
+              <PothiCornerOrnament position="tr" />
+              <PothiCornerOrnament position="bl" />
+              <PothiCornerOrnament position="br" />
+              <div className="pb-4 border-b border-[#D6C2A3]/80 flex items-center justify-between gap-3">
+                <div className="min-w-0 flex items-center gap-2.5">
+                  <KalashaIcon className="w-6 h-6 text-[#9A3412] shrink-0" />
+                  <div className="min-w-0">
+                    <span className="text-xs text-stone-500 block">
+                      Selected Seva Sankalpa
+                    </span>
+                    <h4 className="font-serif-display text-lg font-semibold text-[#1C1917] leading-snug">
+                      {activeTier.title[lang]}
+                    </h4>
+                  </div>
                 </div>
-                <span className="font-mono-tabular text-2xl font-bold text-[#9A3412]">
+                <span className="font-mono-tabular text-xl sm:text-2xl font-bold text-[#9A3412] shrink-0">
                   ₹{finalAmount.toLocaleString('en-IN')}
                 </span>
               </div>
@@ -290,7 +309,7 @@ export const DonationPortalSection: React.FC<DonationPortalProps> = ({
                   value={devoteeName}
                   onChange={(e) => setDevoteeName(e.target.value)}
                   placeholder={copy.devoteeNamePlaceholder}
-                  className="w-full px-3.5 py-2 text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#9A3412]"
+                  className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#9A3412]"
                 />
               </div>
 
@@ -304,7 +323,7 @@ export const DonationPortalSection: React.FC<DonationPortalProps> = ({
                     value={gotra}
                     onChange={(e) => setGotra(e.target.value)}
                     placeholder={copy.gotraPlaceholder}
-                    className="w-full px-3.5 py-2 text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#9A3412]"
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#9A3412]"
                   />
                 </div>
                 <div>
@@ -315,7 +334,7 @@ export const DonationPortalSection: React.FC<DonationPortalProps> = ({
                     type="date"
                     value={sankalpaDate}
                     onChange={(e) => setSankalpaDate(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono-tabular bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#9A3412]"
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm font-mono-tabular bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#9A3412]"
                   />
                 </div>
               </div>
@@ -335,7 +354,7 @@ export const DonationPortalSection: React.FC<DonationPortalProps> = ({
                       key={role.id}
                       type="button"
                       onClick={() => setAffiliation(role.id)}
-                      className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors truncate cursor-pointer ${
+                      className={`px-2.5 py-2.5 sm:py-1.5 min-h-[42px] sm:min-h-0 text-xs font-medium rounded-md transition-colors truncate cursor-pointer ${
                         affiliation === role.id
                           ? 'bg-[#1C1917] text-[#FBF9F5]'
                           : 'text-[#44403C] hover:text-[#1C1917]'
@@ -356,13 +375,13 @@ export const DonationPortalSection: React.FC<DonationPortalProps> = ({
                   value={prayerNote}
                   onChange={(e) => setPrayerNote(e.target.value)}
                   placeholder={copy.prayerNotePlaceholder}
-                  className="w-full px-3.5 py-2 text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#9A3412]"
+                  className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#9A3412]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3 px-5 bg-[#9A3412] hover:bg-[#7C2D12] text-white text-xs sm:text-sm font-medium rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 sm:py-3 px-5 min-h-[48px] bg-[#9A3412] hover:bg-[#7C2D12] text-white text-sm font-medium rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <HeartHandshake className="w-4 h-4 shrink-0" />
                 <span>{copy.submitBtn}</span>

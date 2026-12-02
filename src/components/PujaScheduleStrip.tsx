@@ -149,7 +149,7 @@ export const PujaScheduleStrip: React.FC<PujaScheduleStripProps> = ({
   };
 
   return (
-    <div id="puja-schedule" className="mb-16 pt-12 border-t border-stone-200">
+    <div id="puja-schedule" className="scroll-mt-20 mb-14 sm:mb-16 pt-10 sm:pt-12 border-t border-stone-200">
       {/* Header Row: Title + Interactive Filter Tabs + Horizontal Scroll Arrows */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-7">
         <div className="max-w-2xl">
@@ -164,12 +164,12 @@ export const PujaScheduleStrip: React.FC<PujaScheduleStripProps> = ({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
-          {/* Interactive Session Filter Tabs */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full lg:w-auto shrink-0">
+          {/* Interactive Session Filter Tabs — horizontally scrollable on narrow mobile screens */}
           <div
             role="group"
             aria-label="Filter daily rituals by session"
-            className="inline-flex items-center gap-1 p-1 bg-[#EBE6DF] rounded-lg"
+            className="flex items-center gap-1 p-1 bg-[#EBE6DF] rounded-lg overflow-x-auto max-w-full"
           >
             {(
               [
@@ -183,7 +183,7 @@ export const PujaScheduleStrip: React.FC<PujaScheduleStripProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => setSessionFilter(tab.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   sessionFilter === tab.id
                     ? 'bg-[#1C1917] text-[#FBF9F5]'
                     : 'text-[#44403C] hover:text-[#1C1917]'
@@ -195,12 +195,12 @@ export const PujaScheduleStrip: React.FC<PujaScheduleStripProps> = ({
           </div>
 
           {/* Horizontal Scroll Navigation Controls */}
-          <div className="inline-flex items-center gap-1.5">
+          <div className="hidden sm:inline-flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => handleScroll('left')}
               aria-label={copy.scrollPrev}
-              className="w-9 h-9 rounded-lg border border-stone-300 bg-[#FBF9F5] hover:bg-[#EBE6DF] text-[#1C1917] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-lg border border-stone-300 bg-[#FBF9F5] hover:bg-[#EBE6DF] text-[#1C1917] flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -208,7 +208,7 @@ export const PujaScheduleStrip: React.FC<PujaScheduleStripProps> = ({
               type="button"
               onClick={() => handleScroll('right')}
               aria-label={copy.scrollNext}
-              className="w-9 h-9 rounded-lg border border-stone-300 bg-[#FBF9F5] hover:bg-[#EBE6DF] text-[#1C1917] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-lg border border-stone-300 bg-[#FBF9F5] hover:bg-[#EBE6DF] text-[#1C1917] flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -219,7 +219,7 @@ export const PujaScheduleStrip: React.FC<PujaScheduleStripProps> = ({
       {/* Horizontal Scrollable Ritual Card Rail */}
       <div
         ref={scrollRef}
-        className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth"
+        className="flex gap-4 sm:gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0"
       >
         {visibleRituals.map((ritual, idx) => {
           const isNext = ritual.id === nextUpcomingId;
@@ -228,7 +228,7 @@ export const PujaScheduleStrip: React.FC<PujaScheduleStripProps> = ({
           return (
             <article
               key={ritual.id}
-              className={`snap-start shrink-0 w-[290px] sm:w-[325px] rounded-xl border p-6 flex flex-col justify-between transition-colors ${
+              className={`snap-start shrink-0 w-[84vw] max-w-[325px] sm:w-[325px] rounded-xl border p-5 sm:p-6 flex flex-col justify-between transition-colors ${
                 isNext
                   ? 'bg-[#FBF9F5] border-[#9A3412] ring-1 ring-[#9A3412]/25'
                   : 'bg-[#F7F4EE] border-stone-200/90 hover:border-stone-300'
@@ -289,7 +289,7 @@ export const PujaScheduleStrip: React.FC<PujaScheduleStripProps> = ({
                 <button
                   type="button"
                   onClick={() => toggleReminder(ritual.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3 py-2 min-h-[40px] rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isReminded
                       ? 'bg-emerald-950/10 text-emerald-900 border border-emerald-800/30'
                       : 'bg-[#EBE6DF] hover:bg-stone-300/80 text-[#1C1917]'
@@ -306,7 +306,7 @@ export const PujaScheduleStrip: React.FC<PujaScheduleStripProps> = ({
                 <button
                   type="button"
                   onClick={() => onSponsorSeva(ritual.sevaTierId)}
-                  className="text-xs font-semibold text-[#9A3412] hover:underline inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="min-h-[40px] px-2 text-xs font-semibold text-[#9A3412] hover:underline inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <HeartHandshake className="w-3.5 h-3.5 shrink-0" />
                   <span>{copy.sevaBtn}</span>

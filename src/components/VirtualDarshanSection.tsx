@@ -2,6 +2,11 @@ import React, { useState } from 'react';
 import { Flame, Flower2, Bell, BookOpen, Check, Volume2 } from 'lucide-react';
 import { Language, SHRINES, ShrineItem, UI_COPY } from '../data/templeContent';
 import { ResilientImage } from './ResilientImage';
+import {
+  BrassDeepamIcon,
+  PothiCornerOrnament,
+  SacredLotusDivider,
+} from './SanskritiMotifs';
 
 interface VirtualDarshanProps {
   lang: Language;
@@ -175,29 +180,31 @@ export const VirtualDarshanSection: React.FC<VirtualDarshanProps> = ({
   return (
     <section
       id="virtual-darshan"
-      className="py-20 bg-[#F7F4EE] border-y border-stone-200"
+      className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-chandan-surface border-y border-[#D6C2A3]"
     >
-      <div className="max-w-[1240px] mx-auto px-6">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+        <SacredLotusDivider symbol="om" className="mb-8 sm:mb-10" />
+
         {/* Editorial Chapter Header */}
-        <div className="max-w-3xl mb-10">
+        <div className="max-w-3xl mb-8 sm:mb-10">
           <p className="text-xs uppercase tracking-widest font-medium text-[#9A3412] mb-2">
             {copy.kicker}
           </p>
-          <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#1C1917] tracking-tight [text-wrap:balance]">
+          <h2 className="font-serif-display text-2xl sm:text-4xl font-semibold text-[#1C1917] tracking-tight [text-wrap:balance]">
             {copy.title}
           </h2>
-          <p className="mt-3 text-base text-[#57534E] leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#57534E] leading-relaxed">
             {copy.intro}
           </p>
         </div>
 
         {/* Interactive Sanctum Switcher Tabs */}
         <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-stone-300">
-          <div>
+          <div className="w-full sm:w-auto min-w-0">
             <span className="text-xs uppercase tracking-widest text-stone-500 block mb-2">
               {copy.selectSanctum}
             </span>
-            <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 bg-[#EBE6DF] rounded-lg border border-stone-300/80">
+            <div className="flex sm:inline-flex items-center gap-1.5 p-1.5 bg-[#EBE6DF] rounded-lg border border-stone-300/80 overflow-x-auto max-w-full">
               {SHRINES.map((shrine) => {
                 const isSelected = shrine.id === activeShrine.id;
                 return (
@@ -205,7 +212,7 @@ export const VirtualDarshanSection: React.FC<VirtualDarshanProps> = ({
                     key={shrine.id}
                     type="button"
                     onClick={() => onSelectShrine(shrine.id)}
-                    className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`px-3.5 sm:px-4 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       isSelected
                         ? 'bg-[#1C1917] text-[#FBF9F5] shadow-xs'
                         : 'text-[#44403C] hover:text-[#1C1917] hover:bg-stone-200/60'
@@ -239,7 +246,7 @@ export const VirtualDarshanSection: React.FC<VirtualDarshanProps> = ({
         {/* Main 2-Column Museum / Sanctum Viewer */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left 7 Columns: Framed Sanctum Altarpiece with Live Lamp & Floral Overlay */}
-          <div className="lg:col-span-7 flex flex-col justify-between bg-[#1C1917] text-[#FBF9F5] rounded-xl overflow-hidden border border-stone-800 relative">
+          <div className="lg:col-span-7 flex flex-col justify-between bg-[#1C1917] text-[#FBF9F5] rounded-2xl overflow-hidden border-2 border-[#B45309]/45 relative">
             <div className="relative aspect-[4/5] sm:aspect-[10/11] max-h-[620px] w-full overflow-hidden bg-[#141210]">
               <ResilientImage
                 src={activeShrine.image}
@@ -294,12 +301,12 @@ export const VirtualDarshanSection: React.FC<VirtualDarshanProps> = ({
               )}
 
               {/* Bottom Altar Bar with Glowing Brass Diya Visualization */}
-              <div className="absolute bottom-0 inset-x-0 p-6 flex items-end justify-between gap-4">
-                <div>
-                  <p className="text-xs uppercase tracking-widest text-amber-300/90 font-mono-tabular">
+              <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 flex items-end justify-between gap-3 sm:gap-4">
+                <div className="min-w-0">
+                  <p className="text-[11px] sm:text-xs uppercase tracking-widest text-amber-300/90 font-mono-tabular truncate">
                     {activeShrine.sanctumNote[lang]}
                   </p>
-                  <h3 className="font-serif-display text-2xl sm:text-3xl font-semibold text-white mt-1">
+                  <h3 className="font-serif-display text-xl sm:text-3xl font-semibold text-white mt-0.5 sm:mt-1 leading-tight">
                     {activeShrine.name[lang]}
                   </h3>
                 </div>
@@ -332,11 +339,11 @@ export const VirtualDarshanSection: React.FC<VirtualDarshanProps> = ({
             </div>
 
             {/* Interactive Puja Action Controls Strip */}
-            <div className="p-5 bg-[#141210] border-t border-stone-800 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div className="p-3.5 sm:p-5 bg-[#141210] border-t border-stone-800 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
               <button
                 type="button"
                 onClick={handleKindleDiya}
-                className="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-xs font-medium bg-[#9A3412] hover:bg-[#7C2D12] text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="flex items-center justify-center gap-2 px-3 py-3 sm:py-2.5 min-h-[44px] rounded-lg text-xs font-medium bg-[#9A3412] hover:bg-[#7C2D12] text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Flame className="w-4 h-4 shrink-0" />
                 <span className="truncate">{copy.actionDiya}</span>
@@ -345,7 +352,7 @@ export const VirtualDarshanSection: React.FC<VirtualDarshanProps> = ({
               <button
                 type="button"
                 onClick={handleOfferFlowers}
-                className="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-xs font-medium bg-stone-800 hover:bg-stone-700 text-amber-200 border border-stone-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="flex items-center justify-center gap-2 px-3 py-3 sm:py-2.5 min-h-[44px] rounded-lg text-xs font-medium bg-stone-800 hover:bg-stone-700 text-amber-200 border border-stone-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Flower2 className="w-4 h-4 shrink-0" />
                 <span className="truncate">{copy.actionFlowers}</span>
@@ -354,7 +361,7 @@ export const VirtualDarshanSection: React.FC<VirtualDarshanProps> = ({
               <button
                 type="button"
                 onClick={handleRingBell}
-                className="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-xs font-medium bg-stone-800 hover:bg-stone-700 text-stone-100 border border-stone-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="flex items-center justify-center gap-2 px-3 py-3 sm:py-2.5 min-h-[44px] rounded-lg text-xs font-medium bg-stone-800 hover:bg-stone-700 text-stone-100 border border-stone-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Bell className="w-4 h-4 shrink-0" />
                 <span className="truncate">{copy.actionBell}</span>
@@ -363,7 +370,7 @@ export const VirtualDarshanSection: React.FC<VirtualDarshanProps> = ({
               <button
                 type="button"
                 onClick={() => setShowSankalpaForm((prev) => !prev)}
-                className={`flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`flex items-center justify-center gap-2 px-3 py-3 sm:py-2.5 min-h-[44px] rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   showSankalpaForm
                     ? 'bg-amber-100 text-stone-900 border-amber-300'
                     : 'bg-stone-800 hover:bg-stone-700 text-stone-200 border-stone-700'
@@ -376,12 +383,17 @@ export const VirtualDarshanSection: React.FC<VirtualDarshanProps> = ({
           </div>
 
           {/* Right 5 Columns: Dhyana Mantra, Archival Specs & Sanctum Prayer Register */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-[#FBF9F5] border border-stone-300 rounded-xl p-6 sm:p-8">
+          <div className="lg:col-span-5 flex flex-col justify-between temple-pothi-card rounded-xl p-6 sm:p-8">
+            <PothiCornerOrnament position="tl" />
+            <PothiCornerOrnament position="tr" />
+            <PothiCornerOrnament position="bl" />
+            <PothiCornerOrnament position="br" />
             <div>
-              <div className="pb-5 border-b border-stone-200">
-                <p className="text-xs uppercase tracking-widest text-[#9A3412] font-medium">
-                  Dhyana Shloka & Presiding Mantra
-                </p>
+              <div className="pb-5 border-b border-[#D6C2A3]/80">
+                <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#9A3412] font-medium">
+                  <BrassDeepamIcon className="w-5 h-5 text-[#9A3412] shrink-0" />
+                  <span>Dhyana Shloka & Presiding Mantra</span>
+                </div>
                 <p className="mt-3 font-serif-display text-xl sm:text-2xl text-[#1C1917] leading-relaxed font-medium">
                   {activeShrine.mantra.devanagari}
                 </p>
@@ -414,25 +426,25 @@ export const VirtualDarshanSection: React.FC<VirtualDarshanProps> = ({
                     value={devoteeName}
                     onChange={(e) => setDevoteeName(e.target.value)}
                     placeholder={copy.sankalpaPlaceholderName}
-                    className="w-full px-3.5 py-2 text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#9A3412]"
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#9A3412]"
                   />
                   <input
                     type="text"
                     value={devoteeGotra}
                     onChange={(e) => setDevoteeGotra(e.target.value)}
                     placeholder={copy.sankalpaPlaceholderGotra}
-                    className="w-full px-3.5 py-2 text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#9A3412]"
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#9A3412]"
                   />
                   <textarea
                     rows={2}
                     value={devoteePrayer}
                     onChange={(e) => setDevoteePrayer(e.target.value)}
                     placeholder={copy.sankalpaPlaceholderPrayer}
-                    className="w-full px-3.5 py-2 text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#9A3412]"
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#9A3412]"
                   />
                   <button
                     type="submit"
-                    className="w-full py-2.5 px-4 bg-[#9A3412] hover:bg-[#7C2D12] text-white text-xs font-medium rounded-lg transition-colors cursor-pointer"
+                    className="w-full py-3 px-4 min-h-[44px] bg-[#9A3412] hover:bg-[#7C2D12] text-white text-xs sm:text-sm font-medium rounded-lg transition-colors cursor-pointer"
                   >
                     {copy.sankalpaSubmit}
                   </button>
@@ -448,7 +460,7 @@ export const VirtualDarshanSection: React.FC<VirtualDarshanProps> = ({
                         key={entry.id}
                         className="pb-3 border-b border-stone-200/80 last:border-b-0"
                       >
-                        <div className="flex items-center justify-between text-xs text-stone-500">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 text-xs text-stone-500">
                           <span className="font-semibold text-[#1C1917]">
                             {entry.name}
                           </span>
@@ -476,12 +488,12 @@ export const VirtualDarshanSection: React.FC<VirtualDarshanProps> = ({
 
             {/* Bottom Quick Action to Open Sankalpa Register */}
             {!showSankalpaForm && (
-              <div className="mt-6 pt-4 border-t border-stone-200 flex items-center justify-between text-xs text-stone-600">
+              <div className="mt-6 pt-4 border-t border-stone-200 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
                 <span>Aarti: {activeShrine.archivalSpecs.aartiTimes}</span>
                 <button
                   type="button"
                   onClick={() => setShowSankalpaForm(true)}
-                  className="font-medium text-[#9A3412] hover:underline cursor-pointer"
+                  className="py-1.5 font-medium text-[#9A3412] hover:underline cursor-pointer"
                 >
                   + {copy.actionSankalpa}
                 </button>
