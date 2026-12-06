@@ -27,6 +27,8 @@ import { DonationPortalSection } from './components/DonationPortalSection';
 import { PujaScheduleStrip } from './components/PujaScheduleStrip';
 import { InstagramLogoLink } from './components/InstagramLogoLink';
 import { HeroSlideShowcase } from './components/HeroSlideShowcase';
+import { IitiForBharatTab } from './components/IitiForBharatTab';
+import { IITI_FOR_BHARAT_ASSETS } from './data/iitiForBharatContent';
 import {
   BilvaTrishulIcon,
   BrassDeepamIcon,
@@ -41,6 +43,9 @@ import {
 
 export default function App() {
   const [lang, setLang] = useState<Language>('en');
+  const [activeTab, setActiveTab] = useState<'mandir' | 'iiti_for_bharat'>(
+    'mandir'
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [activeDarshanShrine, setActiveDarshanShrine] =
     useState<ShrineItem['id']>('bal_hanuman');
@@ -55,20 +60,43 @@ export default function App() {
 
   const copy = UI_COPY[lang];
 
+  const handleNavigateMandirSection = (sectionId?: string) => {
+    setMobileMenuOpen(false);
+    if (activeTab !== 'mandir') {
+      setActiveTab('mandir');
+      window.setTimeout(() => {
+        if (sectionId) {
+          const el = document.getElementById(sectionId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 60);
+      return;
+    }
+
+    if (sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleOpenIitiForBharat = () => {
+    setMobileMenuOpen(false);
+    setActiveTab('iiti_for_bharat');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleOpenDarshanForShrine = (shrineId: ShrineItem['id']) => {
     setActiveDarshanShrine(shrineId);
-    const el = document.getElementById('virtual-darshan');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    handleNavigateMandirSection('virtual-darshan');
   };
 
   const handleSelectSevaAndScroll = (tierId: string) => {
     setPreselectedSevaTier(tierId);
-    const el = document.getElementById('seva-donation');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    handleNavigateMandirSection('seva-donation');
   };
 
   const filteredMandapamEvents = MANDAPAM_EVENTS.filter((item) => {
@@ -85,51 +113,89 @@ export default function App() {
           {/* Zone 1: Single text element wordmark */}
           <a
             href="#top"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavigateMandirSection();
+            }}
             className="font-serif-display text-lg sm:text-2xl font-bold tracking-tight text-[#1C1917] whitespace-nowrap truncate min-w-0"
           >
             {copy.topBar.brand}
           </a>
 
-          {/* Zone 2: 5 concise single-line text navigation links */}
+          {/* Zone 2: 5 concise single-line navigation links including separate IITI for Bhārat tab */}
           <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#57534E]">
             <a
               href="#sacred-shrines"
-              className="hover:text-[#9A3412] transition-colors whitespace-nowrap shrink-0"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigateMandirSection('sacred-shrines');
+              }}
+              className={`hover:text-[#9A3412] transition-colors whitespace-nowrap shrink-0 ${
+                activeTab === 'mandir' ? 'text-[#1C1917]' : ''
+              }`}
             >
               {copy.topBar.navShrines}
             </a>
             <a
               href="#virtual-darshan"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigateMandirSection('virtual-darshan');
+              }}
               className="hover:text-[#9A3412] transition-colors whitespace-nowrap shrink-0"
             >
               {copy.topBar.navDarshan}
             </a>
             <a
               href="#vyakaran-mandapam"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigateMandirSection('vyakaran-mandapam');
+              }}
               className="hover:text-[#9A3412] transition-colors whitespace-nowrap shrink-0"
             >
               {copy.topBar.navMandapam}
             </a>
             <a
               href="#gau-seva"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigateMandirSection('gau-seva');
+              }}
               className="hover:text-[#9A3412] transition-colors whitespace-nowrap shrink-0"
             >
               {copy.topBar.navGauSeva}
             </a>
-            <a
-              href="#visit-grounds"
-              className="hover:text-[#9A3412] transition-colors whitespace-nowrap shrink-0"
+            <button
+              type="button"
+              onClick={handleOpenIitiForBharat}
+              aria-current={activeTab === 'iiti_for_bharat' ? 'page' : undefined}
+              className={`inline-flex items-center gap-1.5 py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 ${
+                activeTab === 'iiti_for_bharat'
+                  ? 'text-[#9A3412] font-semibold border-[#9A3412]'
+                  : 'text-[#1C1917] border-transparent hover:text-[#9A3412]'
+              }`}
             >
-              {copy.topBar.navVisit}
-            </a>
+              <span className="w-6 h-6 rounded-full bg-white border border-[#D6C2A3] p-0.5 overflow-hidden inline-flex items-center justify-center shrink-0">
+                <img
+                  src={IITI_FOR_BHARAT_ASSETS.logo}
+                  alt=""
+                  aria-hidden="true"
+                  className="w-full h-full object-contain"
+                />
+              </span>
+              <span>IITI for Bhārat</span>
+            </button>
           </nav>
 
           {/* Zone 3: Primary action + mobile navigation drawer trigger */}
           <div className="flex items-center gap-2 shrink-0">
             <a
               href="#seva-donation"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigateMandirSection('seva-donation');
+              }}
               className="px-3.5 sm:px-4 py-2 min-h-[40px] inline-flex items-center justify-center text-xs sm:text-sm font-medium text-[#FBF9F5] bg-[#9A3412] hover:bg-[#7C2D12] rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               {copy.topBar.ctaSeva}
@@ -157,13 +223,50 @@ export default function App() {
             aria-label="Mobile Navigation"
             className="lg:hidden bg-[#FBF9F5] border-t border-stone-200 px-4 py-3 shadow-md"
           >
+            {/* Dedicated Separate Tab Entry for IITI for Bhārat */}
+            <button
+              type="button"
+              onClick={handleOpenIitiForBharat}
+              className={`w-full mb-2 px-3.5 py-2.5 min-h-[48px] rounded-xl border flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                activeTab === 'iiti_for_bharat'
+                  ? 'bg-[#9A3412] text-white border-[#9A3412]'
+                  : 'bg-[#F5EFE2] text-[#1C1917] border-[#C8AD82] hover:border-[#9A3412]'
+              }`}
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <span className="w-8 h-8 rounded-full bg-white p-1 overflow-hidden inline-flex items-center justify-center shrink-0">
+                  <img
+                    src={IITI_FOR_BHARAT_ASSETS.logo}
+                    alt=""
+                    aria-hidden="true"
+                    className="w-full h-full object-contain"
+                  />
+                </span>
+                <span className="text-left min-w-0">
+                  <span className="block text-sm font-semibold leading-tight">
+                    IITI for Bhārat
+                  </span>
+                  <span
+                    className={`block text-[11px] leading-tight mt-0.5 ${
+                      activeTab === 'iiti_for_bharat'
+                        ? 'text-amber-100'
+                        : 'text-[#57534E]'
+                    }`}
+                  >
+                    Vivekananda Study Circle · Fridays 9:30 PM
+                  </span>
+                </span>
+              </span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </button>
+
             <div className="flex flex-col divide-y divide-stone-200/80">
               {[
-                { href: '#sacred-shrines', label: copy.topBar.navShrines },
-                { href: '#virtual-darshan', label: copy.topBar.navDarshan },
-                { href: '#vyakaran-mandapam', label: copy.topBar.navMandapam },
+                { id: 'sacred-shrines', label: copy.topBar.navShrines },
+                { id: 'virtual-darshan', label: copy.topBar.navDarshan },
+                { id: 'vyakaran-mandapam', label: copy.topBar.navMandapam },
                 {
-                  href: '#puja-schedule',
+                  id: 'puja-schedule',
                   label:
                     lang === 'en'
                       ? 'Puja Schedule'
@@ -171,13 +274,16 @@ export default function App() {
                       ? 'पूजा समय-सारणी'
                       : 'पूजा-समयसारणी',
                 },
-                { href: '#gau-seva', label: copy.topBar.navGauSeva },
-                { href: '#visit-grounds', label: copy.topBar.navVisit },
+                { id: 'gau-seva', label: copy.topBar.navGauSeva },
+                { id: 'visit-grounds', label: copy.topBar.navVisit },
               ].map((link) => (
                 <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  key={link.id}
+                  href={`#${link.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigateMandirSection(link.id);
+                  }}
                   className="min-h-[46px] flex items-center justify-between text-sm font-medium text-[#1C1917] hover:text-[#9A3412] transition-colors"
                 >
                   <span>{link.label}</span>
@@ -259,8 +365,50 @@ export default function App() {
             </span>
           </div>
 
-          {/* Interactive Language Switcher + Clickable Instagram Logo */}
-          <div className="flex items-center justify-between sm:justify-start gap-2.5 shrink-0 w-full md:w-auto">
+          {/* Quick Mobile Tab Switcher + Language Switcher + Clickable Instagram Logo */}
+          <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2.5 shrink-0 w-full md:w-auto">
+            {/* Mobile-only instant 1-tap switcher between Mandir Portal and IITI for Bhārat */}
+            <div
+              role="tablist"
+              aria-label="Portal Section"
+              className="lg:hidden inline-flex items-center gap-1 p-1 bg-[#FBF9F5] border border-stone-300 rounded-lg"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'mandir'}
+                onClick={() => handleNavigateMandirSection()}
+                className={`px-2.5 py-1.5 min-h-[36px] text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  activeTab === 'mandir'
+                    ? 'bg-[#1C1917] text-white'
+                    : 'text-[#44403C] hover:text-[#1C1917]'
+                }`}
+              >
+                {lang === 'en' ? 'Mandir' : lang === 'hi' ? 'मन्दिर' : 'मन्दिरम्'}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'iiti_for_bharat'}
+                onClick={handleOpenIitiForBharat}
+                className={`px-2.5 py-1.5 min-h-[36px] text-xs font-medium rounded-md transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
+                  activeTab === 'iiti_for_bharat'
+                    ? 'bg-[#9A3412] text-white'
+                    : 'text-[#44403C] hover:text-[#1C1917]'
+                }`}
+              >
+                <span className="w-5 h-5 rounded-full bg-white p-0.5 overflow-hidden inline-flex items-center justify-center shrink-0">
+                  <img
+                    src={IITI_FOR_BHARAT_ASSETS.logo}
+                    alt=""
+                    aria-hidden="true"
+                    className="w-full h-full object-contain"
+                  />
+                </span>
+                <span>IITI for Bhārat</span>
+              </button>
+            </div>
+
             <div className="flex items-center gap-2">
               <span className="text-[11px] uppercase tracking-wider text-stone-500 hidden sm:inline">
                 {copy.hero.langPrompt}:
@@ -305,13 +453,20 @@ export default function App() {
         {/* Sacred Mangal Torana (मङ्गल तोरण) — Mango Leaves & Marigold Portal Threshold */}
         <MangalTorana />
 
-        {/* Auspicious Mangalacharan Invocation Crest */}
-        <div className="bg-temple-jaali pt-2">
-          <MangalacharanCrest lang={lang} />
-        </div>
+        {activeTab === 'iiti_for_bharat' ? (
+          <IitiForBharatTab
+            lang={lang}
+            onReturnToMandir={() => handleNavigateMandirSection()}
+          />
+        ) : (
+          <>
+            {/* Auspicious Mangalacharan Invocation Crest */}
+            <div className="bg-temple-jaali pt-2">
+              <MangalacharanCrest lang={lang} />
+            </div>
 
-        {/* Auto-Moving Homepage Photo Slideshow Above Main Hero */}
-        <HeroSlideShowcase lang={lang} />
+            {/* Auto-Moving Homepage Photo Slideshow Above Main Hero */}
+            <HeroSlideShowcase lang={lang} />
 
         {/* Institutional Hero Section — Real 2-Photo Editorial Diptych */}
         <section className="py-8 sm:py-12 lg:py-14 bg-temple-jaali border-b border-[#D6C2A3]">
@@ -1120,6 +1275,8 @@ export default function App() {
             </div>
           </div>
         </section>
+          </>
+        )}
       </main>
 
       {/* Nagara Shikhara Temple Horizon Crowning the Footer */}
